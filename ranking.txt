@@ -1,8 +1,15 @@
 108;julia
+64;matheus
+61;matheus
 59;julia
+56;matheus
+51;matheus
 50;julia
 45;julia
+36;matheus
 33;asasf
+18;matheus
+14;matheus
 0;asasf
 0;asasf
 0;julia
@@ -11,4 +18,9 @@
 0;julia
 0;julia
 0;julia
+0;matheus
+0;matheus
+0;matheus
+0;matheus
+0;mateus
 0;matheus
