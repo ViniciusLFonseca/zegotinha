@@ -52,6 +52,7 @@ classes/obstacle.py       blocos no chão
 classes/projectile.py     vacina arremessada
 classes/goal.py           UPA 24h (fim da fase)
 classes/level.py          monta a fase, tempo e velocidade
+classes/levelintro.py     página que introduz cada fase
 classes/hud.py            barra de vida, vacinas e tempo
 classes/menu.py           tela inicial: nome, botão JOGAR e pódio
 classes/victory.py        tela de vitória: vídeo do Zé dançando + botão próxima fase
