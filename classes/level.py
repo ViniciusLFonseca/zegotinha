@@ -190,22 +190,48 @@ class Level:
 
     def draw_background(self, screen):
         theme = self.config["theme"]
-        # cada camada anda numa velocidade: quanto mais longe, mais devagar (parallax)
-        for layer, factor in (("sky", 0), ("clouds", 0.05), ("far", 0.2), ("near", 0.6)):
+        #1 Céu com nuvens (loop lento de 12% da valocidade)
+        sky = load_image(f"background/{theme}_sky.png")
+        if sky is not None:
+            sky_w = max(SCREEN_WIDTH, int(sky.get_width() * (GROUND_Y / sky.get_height())))
+            sky_scaled = pygame.transform.scale(sky, (sky_w, GROUND_Y))
+            offset = int(self.distance * 0.15) % sky_w
+            screen.blit(sky_scaled, (-offset, 0))
+            screen.blit(sky_scaled, (sky_w - offset, 0))
+
+        #2 Camadas antigas (so desenha se nao foram renomeadas)
+        for layer, factor in (("clouds", 0.08), ("far", 0.25)):
             image = load_image(f"backgrounds/{theme}_{layer}.png")
             if image is None:
                 continue
-            offset = int(self.distance * factor) % SCREEN_WIDTH
+            w = image.get_width()
+            offset = int(self.distance * factor) % w
             screen.blit(image, (-offset, 0))
-            screen.blit(image, (SCREEN_WIDTH - offset, 0))
+            screen.blit(image, (w - offset, 0))
 
+        #3 comunidade / bairro (loop médio: 55% de velocidade, apoiado atrás da grama)
+        near = load_image(f"backgrounds/{theme}_near.png")
+        if near is not None:
+            near_h = 270
+            near_w = max(SCREEN_WIDTH, int(near.get_width() * (near_h / near.get_height())))
+            near_scaled = pygame.transform.scale(near, (near_w, near_h))
+            y_near = GROUND_Y - near_h + 6
+            offset = int(self.distance * 0.55) % near_w
+            screen.blit(near_scaled, (-offset, y_near))
+            screen.blit(near_scaled, (near_w - offset, y_near))
+
+        #4 Chão de pedras e grma (100% da velocidade)
         ground = load_image(f"ground_{theme}.png")
         if ground is None:
-            pygame.draw.rect(screen, (90, 60, 40), (0, GROUND_Y, SCREEN_WIDTH, SCREEN_HEIGHT - GROUND_Y))
+            pygame.draw.rect(screen, (90, 60 ,40), (0, GROUND_Y, SCREEN_WIDTH, SCREEN_HEIGHT - GROUND_Y))
             return
-        offset = int(self.distance) % ground.get_width()
-        for x in range(-offset, SCREEN_WIDTH, ground.get_width()):
-            screen.blit(ground, (x, GROUND_Y))
+        ground_h = SCREEN_HEIGHT - GROUND_Y + 6
+        ground_w = int(ground.get_width() * (ground_h / ground.get_height()))
+        ground_scaled = pygame.transform.scale(ground, (ground_w, ground_h))
+        offset = int(self.distance) % ground_w
+        for x in range(-offset, SCREEN_WIDTH, ground_w):
+            screen.blit(ground_scaled, (x, GROUND_Y - 6))
+            
 
     def draw(self, screen):
         self.draw_background(screen)
