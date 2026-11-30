@@ -190,8 +190,9 @@ class Level:
 
     def draw_background(self, screen):
         theme = self.config["theme"]
-        #1 Céu com nuvens (loop lento de 12% da valocidade)
-        sky = load_image(f"background/{theme}_sky.png")
+
+        # 1 Céu com nuvens (loop lento: 15% da velocidade)
+        sky = load_image(f"backgrounds/{theme}_sky.png")
         if sky is not None:
             sky_w = max(SCREEN_WIDTH, int(sky.get_width() * (GROUND_Y / sky.get_height())))
             sky_scaled = pygame.transform.scale(sky, (sky_w, GROUND_Y))
@@ -199,32 +200,40 @@ class Level:
             screen.blit(sky_scaled, (-offset, 0))
             screen.blit(sky_scaled, (sky_w - offset, 0))
 
-        #2 Camadas antigas (so desenha se nao foram renomeadas)
-        for layer, factor in (("clouds", 0.08), ("far", 0.25)):
-            image = load_image(f"backgrounds/{theme}_{layer}.png")
-            if image is None:
-                continue
-            w = image.get_width()
-            offset = int(self.distance * factor) % w
-            screen.blit(image, (-offset, 0))
-            screen.blit(image, (w - offset, 0))
-
-        #3 comunidade / bairro (loop médio: 55% de velocidade, apoiado atrás da grama)
+       # 2 Comunidade / Bairro (proporção, encaixe no chão e loop espelhado)
         near = load_image(f"backgrounds/{theme}_near.png")
         if near is not None:
-            near_h = 270
-            near_w = max(SCREEN_WIDTH, int(near.get_width() * (near_h / near.get_height())))
+            rect = near.get_bounding_rect()
+            if rect.width > 0 and rect.height > 0:
+                near = near.subsurface(rect)
+            near_h = 235 if theme == "entardecer" else 250
+            near_w = int(near.get_width() * (near_h / near.get_height()))
             near_scaled = pygame.transform.scale(near, (near_w, near_h))
-            y_near = GROUND_Y - near_h + 6
-            offset = int(self.distance * 0.55) % near_w
-            screen.blit(near_scaled, (-offset, y_near))
-            screen.blit(near_scaled, (near_w - offset, y_near))
+            near_flipped = pygame.transform.flip(near_scaled, True, False)
+            y_near = GROUND_Y - near_h - 4
 
-        #4 Chão de pedras e grma (100% da velocidade)
+            if theme == "entardecer":
+                cycle_w = near_w * 2
+                offset = int(self.distance * 0.55) % cycle_w
+                for x in range(-offset, SCREEN_WIDTH, cycle_w):
+                    screen.blit(near_scaled, (x, y_near))
+                    screen.blit(near_flipped, (x + near_w, y_near))
+            else:
+                offset = int(self.distance * 0.55) % near_w
+                for x in range(-offset, SCREEN_WIDTH, near_w):
+                    screen.blit(near_scaled, (x, y_near))
+
+        # 3 Chão de pedras e grama 
         ground = load_image(f"ground_{theme}.png")
         if ground is None:
-            pygame.draw.rect(screen, (90, 60 ,40), (0, GROUND_Y, SCREEN_WIDTH, SCREEN_HEIGHT - GROUND_Y))
+            pygame.draw.rect(screen, (90, 60, 40), (0, GROUND_Y, SCREEN_WIDTH, SCREEN_HEIGHT - GROUND_Y))
             return
+        g_rect = ground.get_bounding_rect()
+        if g_rect.width > 0 and g_rect.height > 0:
+            # Cropa 1px extras do topo para eliminar qualquer pixel branco da grama
+            top_trim = min(1, g_rect.height - 1)
+            g_rect = pygame.Rect(g_rect.x, g_rect.y + top_trim, g_rect.width, g_rect.height - top_trim)
+            ground = ground.subsurface(g_rect)
         ground_h = SCREEN_HEIGHT - GROUND_Y + 6
         ground_w = int(ground.get_width() * (ground_h / ground.get_height()))
         ground_scaled = pygame.transform.scale(ground, (ground_w, ground_h))
