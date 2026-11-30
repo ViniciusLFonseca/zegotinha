@@ -164,7 +164,7 @@ class Level:
                     group.remove(obj)
 
         for enemy in self.enemies[:]:
-            enemy.update(self.speed)
+            enemy.update(self.speed, self.obstacles)
             if enemy.is_offscreen():
                 self.enemies.remove(enemy)
             elif check_collision(player, enemy):
