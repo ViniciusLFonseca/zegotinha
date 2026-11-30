@@ -1,6 +1,17 @@
 # Zé Gotinha - A Caminho da UPA
 
+
+Grupo:
+
+    Carlos Henrique da Silva Cunha <chsc>
+    Júlia Santos Xavier <jsx>
+    Lívia Clarissa Gonçalves Alexandrino <lcga>
+    Lucas Matheus do Carmo <lmc8>
+    Vinicius Luiz da Fonseca Santos <vlfs2>
+
+
 - contextualização
+
     O movimento antivacina esteve na lista das dez ameaças globais à saúde, publicada pela Organização Mundial da Saúde (OMS) em 2019. Sendo assim uma ameaça social presente nos dias atuais, visto o crescimento de casos de doenças que antes estavam sob o controle global e, com isso, estão voltando a representar uma ameaça.
 
     No Brasil, a figura do Zé Gotinha, desde a sua criação na década de 80, teve um papel-chave na convocação da população brasileira para o compromisso com a vacinação. Contribuindo assim para o aumento das coberturas vacinais, que atingiram seu ápice entre os anos de 2000 e 2015.
@@ -9,10 +20,11 @@
 
     Nesse cenário, o jogo “Zé Gotinha - A Caminho da UPA” surge como uma forma lúdica de aproximar o usuário da temática da vacinação. 
 
-- descrição
+- Descrição
+
     Consiste em um jogo de plataforma (runner) feito em Python com `pygame-ce`. Dividido em 3 níveis, nos quais o usuário tem como missão fazer o Zé Gotinha chegar com vida até a UPA e coletar o máximo de vacinas possível.
 
-    Em cada nível o Zé gotinha possuí 5 vidas que são subtraídas à medida que o player colida com um bloco do cenário ou seja atingido por um vírus. Logo para chegar à UPA e passar de nível é necessário pular dos blocos que aparecem no meio do caminho, pular em cima das fileiras de blocos enquanto os vírus passam por baixo, coletar as vacinas que aparecem no caminho e jogar as vacinas para matar os vírus.
+    Em cada nível o Zé gotinha possuí 5 vidas que são subtraídas à medida que o player colida com um bloco do cenário, ou seja, atingido por um vírus. Logo para chegar à UPA e passar de nível é necessário pular dos blocos que aparecem no meio do caminho, pular em cima das fileiras de blocos enquanto os vírus passam por baixo, coletar as vacinas que aparecem no caminho e jogar as vacinas para matar os vírus.
 
     No primeiro nível apenas o Coronavírus aparece como enemy, para matá-lo é necessário lançar uma vacina.
 

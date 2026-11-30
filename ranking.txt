@@ -1,5 +1,7 @@
 108;julia
+98;julia
 59;julia
+52;julia
 50;julia
 45;julia
 33;asasf

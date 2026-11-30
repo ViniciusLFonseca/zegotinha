@@ -64,6 +64,39 @@ ITEM_KINDS = {
     "drop":    {"color": (60, 140, 255), "ammo": 1},
 }
 
+# Pagina de introducao dos niveis (informacoes)
+LEVEL_INTROS = [
+    {
+        "title": "Fase 1: Coronavírus",
+        "lines": [
+            "Cuidado com o Coronavírus! Desvie ou arremesse 1 vacina para eliminá-lo,",
+            "mas lembre de chegar com a máxima quantidade na UPA.",
+            "ESPAÇO: Pular",
+            "X: Arremessa vacina",
+        ],
+        "image": "assets/images/enemy_corona.png",
+    },
+    {
+        "title": "Fase 2: Zika e Coronavírus",
+        "lines": [
+            "Agora o Zika vírus também apareceu!",
+            "Desvie ou arremesse 2 vacinas para eliminá-lo.",
+            "ESPAÇO: Pular",
+            "X: Arremessa vacina",
+        ],
+        "image": "assets/images/enemy_zika.png",
+    },
+    {
+        "title": "Fase 3: Dengue, Zika e Coronavírus",
+        "lines": [
+            "Última fase! Cuidado com o Aedes aegypti!",
+            "ESPAÇO: Pular",
+            "X: Arremessa vacina",
+        ],
+        "image": "assets/images/enemy_aedes.png",
+    },
+]
+
 # Tempo da fase em segundos. Quando acaba, a UPA aparece no fim do caminho.
 LEVEL_TIME = 65
 
