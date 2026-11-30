@@ -20,11 +20,18 @@ class Enemy(GameObject):
         self.base_y = GROUND_Y - 110 if self.flying else GROUND_Y - size
         super().__init__(x, self.base_y, size, size, data["color"])
 
-    def update(self, scroll_speed):
+    def update(self, scroll_speed, obstacles=None):
         self.age += 1
         self.x -= scroll_speed + self.extra_speed
         if self.flying:
             self.y = self.base_y + wave(self.age, 80) * 30
+        elif obstacles:
+            enemy_rect = pygame.Rect(int(self.x), int(self.y), self.width, self.height)
+            for ob in obstacles:
+                ob_rect = pygame.Rect(int(ob.x), int(ob.y), ob.width, ob.height)
+                if enemy_rect.colliderect(ob_rect) and self.x < ob_rect.right:
+                    self.x = ob_rect.right
+                    enemy_rect.x = int(self.x)
 
     def hit(self):
         self.hp -= 1
