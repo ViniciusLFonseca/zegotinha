@@ -73,11 +73,11 @@ SPEED_GAIN = 1.5
 # Fases em ordem: entardecer (principal, sempre a primeira), noite, dia. Mais virus conforme avanca.
 # gap = distancia (px) entre um elemento e outro; virus_chance = chance de ser virus
 LEVELS = [
-    {"name": "Entardecer", "theme": "entardecer", "speed": 5, "gap": (220, 420), "virus_chance": 0.4,
+    {"name": "Dia", "theme": "dia", "speed": 5, "gap": (220, 420), "virus_chance": 0.4,
      "viruses": ["corona"]},
-    {"name": "Noite", "theme": "noite", "speed": 6, "gap": (200, 380), "virus_chance": 0.5,
+    {"name": "Entardecer", "theme": "entardecer", "speed": 6, "gap": (200, 380), "virus_chance": 0.5,
      "viruses": ["corona", "zika"]},
-    {"name": "Dia", "theme": "dia", "speed": 7, "gap": (180, 340), "virus_chance": 0.6,
+    {"name": "Noite", "theme": "noite", "speed": 7, "gap": (180, 340), "virus_chance": 0.6,
      "viruses": ["corona", "zika", "aedes"]},
 ]
 
