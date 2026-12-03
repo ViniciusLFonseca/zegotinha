@@ -70,6 +70,40 @@ LEVEL_TIME = 65
 # A fase vai acelerando: no fim do tempo a velocidade e SPEED_GAIN vezes a inicial
 SPEED_GAIN = 1.5
 
+# Pagina de introducao dos niveis (informacoes)
+LEVEL_INTROS = [
+    {
+        "title": "Fase 1: Coronavírus",
+        "lines": [
+            "Cuidado com o Coronavírus! Desvie ou arremesse 1 vacina para eliminá-lo,",
+            "mas lembre de chegar com a máxima quantidade na UPA.",
+            "ESPAÇO: Pular",
+            "X: Arremessa vacina",
+        ],
+        "image": "assets/images/enemy_corona.png",
+    },
+    {
+        "title": "Fase 2: Zika e Coronavírus",
+        "lines": [
+            "Agora o Zika vírus também apareceu!",
+            "Desvie ou arremesse 2 vacinas para eliminá-lo.",
+            "ESPAÇO: Pular",
+            "X: Arremessa vacina",
+        ],
+        "image": "assets/images/enemy_zika.png",
+    },
+    {
+        "title": "Fase 3: Dengue, Zika e Coronavírus",
+        "lines": [
+            "Última fase! Cuidado com o Aedes aegypti!",
+            "ESPAÇO: Pular",
+            "X: Arremessa vacina",
+        ],
+        "image": "assets/images/enemy_aedes.png",
+    },
+]
+
+
 # Fases em ordem: entardecer (principal, sempre a primeira), noite, dia. Mais virus conforme avanca.
 # gap = distancia (px) entre um elemento e outro; virus_chance = chance de ser virus
 LEVELS = [
