@@ -20,18 +20,6 @@ def draw_message(screen, title, lines):
         Text(SCREEN_WIDTH // 2, 270 + i * 36, size=26).display(screen, line, center=True, shadow=True)
 
 
-def draw_pause_button(screen, rect, paused):
-    mouse_pos = pygame.mouse.get_pos()
-    bg_color = (60, 60, 60, 220) if rect.collidepoint(mouse_pos) else (30, 30, 30, 180)
-    btn_surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
-    pygame.draw.rect(btn_surf, bg_color, (0, 0, rect.width, rect.height), border_radius=8)
-    pygame.draw.rect(btn_surf, (255, 255, 255), (0, 0, rect.width, rect.height), width=2, border_radius=8)
-    screen.blit(btn_surf, rect.topleft)
-
-    label = "▶" if paused else "||"
-    Text(rect.centerx, rect.centery - 11, size=20, bold=True).display(screen, label, center=True)
-
-
 def main():
     pygame.init()
     pygame.font.init()
@@ -56,7 +44,6 @@ def main():
 
     running = True
     paused = False
-    pause_btn_rect = pygame.Rect(SCREEN_WIDTH - 56, 16, 40, 40)
 
     while running:
         clock.tick(FPS)
@@ -98,10 +85,6 @@ def main():
                         level = Level(0)
                         paused = False
                         state = "menu"
-
-            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if state == "playing" and pause_btn_rect.collidepoint(event.pos):
-                    paused = not paused
 
             elif event.type == pygame.KEYDOWN:
                 if state == "playing":
@@ -154,12 +137,10 @@ def main():
             level.draw(screen)
             hud.draw(screen, level.player, level.time_left)
 
-        if state == "playing":
-            if paused:
-                draw_message(screen, "Jogo Pausado", [
-                    "ESC: continuar partida",
-                    "M: voltar ao menu inicial"])
-            draw_pause_button(screen, pause_btn_rect, paused)
+        if state == "playing" and paused:
+            draw_message(screen, "Jogo Pausado", [
+                "ESC: continuar partida",
+                "M: voltar ao menu inicial"])
         elif state in ("level_won", "finished"):
             victory.draw(screen)
         elif state == "game_over":
