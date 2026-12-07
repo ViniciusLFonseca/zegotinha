@@ -1,6 +1,6 @@
 import pygame
 
-from constants import FPS, LEVELS, LEVEL_INTROS , SCREEN_HEIGHT, SCREEN_WIDTH, VICTORY_VIDEOS, WINDOW_TITLE
+from constants import FPS, LEVELS, LEVEL_INTROS, SCREEN_HEIGHT, SCREEN_WIDTH, VICTORY_VIDEOS, WINDOW_TITLE
 from classes.hud import Hud
 from classes.level import Level
 from classes.levelintro import LevelIntro
@@ -33,16 +33,17 @@ def main():
     level_number = 0
     level = Level(level_number)
 
-    # menu | playing | level_won | game_over | finished
+    # menu | intro | playing | level_won | game_over | finished
     state = "menu"
     player_name = ""
-    intro = None
     total_score = 0       # vacinas entregues nas UPAs nesta partida
     last_delivered = 0
     ranking_position = None
     victory = None        # tela do Ze dancando ao chegar na UPA
+    intro = None
 
     running = True
+    paused = False
 
     while running:
         clock.tick(FPS)
@@ -57,39 +58,56 @@ def main():
                     total_score = 0
                     level_number = 0
                     level = Level(level_number)
-                    intro = LevelIntro(LEVEL_INTROS[level_number])
-                    state = "level_intro"
+                    paused = False
+                    if LEVEL_INTROS:
+                        intro = LevelIntro(LEVEL_INTROS[level_number % len(LEVEL_INTROS)])
+                        state = "intro"
+                    else:
+                        state = "playing"
+
+            elif state == "intro":
+                if intro.handle_event(event):
+                    state = "playing"
 
             elif state in ("level_won", "finished"):
                 if victory.handle_event(event):
                     if state == "level_won":
                         level_number += 1
                         level = Level(level_number)
-                        intro = LevelIntro(LEVEL_INTROS[level_number])
-                        state = "level_intro"
+                        paused = False
+                        if LEVEL_INTROS:
+                            intro = LevelIntro(LEVEL_INTROS[level_number % len(LEVEL_INTROS)])
+                            state = "intro"
+                        else:
+                            state = "playing"
                     else:
                         menu = Menu(player_name)
                         level = Level(0)
+                        paused = False
                         state = "menu"
-
-            elif state == "level_intro":
-                if intro.handle_event(event):
-                    state = "playing"
 
             elif event.type == pygame.KEYDOWN:
                 if state == "playing":
-                    if event.key == pygame.K_SPACE:
-                        level.jump()
-                    elif event.key == pygame.K_x:
-                        level.throw()
-                elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):  # game over
+                    if event.key == pygame.K_ESCAPE:
+                        paused = not paused
+                    elif paused and event.key == pygame.K_m:
+                        paused = False
+                        menu = Menu(player_name)
+                        level = Level(0)
+                        state = "menu"
+                    elif not paused:
+                        if event.key == pygame.K_SPACE:
+                            level.jump()
+                        elif event.key == pygame.K_x:
+                            level.throw()
+                elif state == "game_over" and event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                     menu = Menu(player_name)
                     level = Level(0)
                     state = "menu"
 
         if state == "menu":
             level.distance += 1.5  # cenario andando devagar atras do menu
-        elif state == "playing":
+        elif state == "playing" and not paused:
             level.update()
             if level.lost:
                 state = "game_over"
@@ -113,14 +131,18 @@ def main():
         if state == "menu":
             level.draw_background(screen)
             menu.draw(screen)
+        elif state == "intro":
+            intro.draw(screen)
         else:
             level.draw(screen)
             hud.draw(screen, level.player, level.time_left)
 
-        if state in ("level_won", "finished"):
+        if state == "playing" and paused:
+            draw_message(screen, "Jogo Pausado", [
+                "ESC: continuar partida",
+                "M: voltar ao menu inicial"])
+        elif state in ("level_won", "finished"):
             victory.draw(screen)
-        elif state == "level_intro":
-            intro.draw(screen)
         elif state == "game_over":
             draw_message(screen, "Game Over", [
                 f"Total: {total_score} vacinas  -  {ranking_position}º lugar no ranking",
