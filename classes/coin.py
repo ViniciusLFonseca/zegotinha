@@ -6,7 +6,7 @@ from utils.helpers import load_image
 
 
 class Item(GameObject):
-    """Coletavel: vacina e seringa dao municao, gotinha da vida."""
+    """Coletavel: vacina e seringa dao municao, coracao da vida."""
 
     def __init__(self, x, y, kind):
         data = ITEM_KINDS[kind]
@@ -25,6 +25,17 @@ class Item(GameObject):
         image = load_image(f"item_{self.kind}.png")
         if image:
             screen.blit(image, (self.x, self.y))
+            return
+        if self.kind == "heart":
+            cx, cy = self.x + self.width // 2, self.y + self.height // 2
+            r = self.width // 4
+            pygame.draw.circle(screen, self.color, (cx - r + 1, cy - 3), r)
+            pygame.draw.circle(screen, self.color, (cx + r - 1, cy - 3), r)
+            pygame.draw.polygon(screen, self.color, [
+                (self.x + 2, cy - 1),
+                (self.x + self.width - 2, cy - 1),
+                (cx, self.y + self.height - 2),
+            ])
             return
         pygame.draw.rect(screen, self.color, self.get_rect(), border_radius=6)
         pygame.draw.rect(screen, (255, 255, 255), self.get_rect(), 2, border_radius=6)

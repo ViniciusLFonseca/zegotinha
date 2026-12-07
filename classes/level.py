@@ -14,6 +14,13 @@ from utils.collision import check_collision
 from utils.helpers import load_image, random_choice, random_float, random_int, seed_random
 
 ITEM_CHOICES = ["vaccine", "syringe", "drop"]
+HEART_CHANCE = 0.8  # 80% de chance de um item spawnado ser coracao
+
+
+def pick_item_kind():
+    if random_float() < HEART_CHANCE:
+        return "heart"
+    return random_choice(ITEM_CHOICES)
 
 
 class Level:
@@ -83,7 +90,7 @@ class Level:
             spots.append((first + random_int(1, count - 1)) % count)
         for i in spots:
             item_x = x + i * BLOCK_SIZE + (BLOCK_SIZE - ITEM_SIZE) // 2
-            self.items.append(Item(item_x, PLATFORM_Y - ITEM_SIZE - 8, random_choice(ITEM_CHOICES)))
+            self.items.append(Item(item_x, PLATFORM_Y - ITEM_SIZE - 8, pick_item_kind()))
 
         used_width = count * BLOCK_SIZE
         if random_float() < self.config["virus_chance"]:
@@ -103,14 +110,14 @@ class Level:
         self.obstacles.append(Obstacle(x, width, height))
         if random_float() < 0.6:
             item_y = GROUND_Y - height - 70
-            self.items.append(Item(x + width // 2 - ITEM_SIZE // 2, item_y, random_choice(ITEM_CHOICES)))
+            self.items.append(Item(x + width // 2 - ITEM_SIZE // 2, item_y, pick_item_kind()))
         return width
 
     def spawn_virus(self, x):
         """Virus solto (o aedes vem voando), com um item flutuando de vez em quando."""
         self.enemies.append(Enemy(x, random_choice(self.config["viruses"])))
         if random_float() < 0.4:
-            self.items.append(Item(x + 140, GROUND_Y - 140, random_choice(ITEM_CHOICES)))
+            self.items.append(Item(x + 140, GROUND_Y - 140, pick_item_kind()))
             return 180
         return 60
 

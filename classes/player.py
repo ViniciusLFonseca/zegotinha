@@ -30,6 +30,8 @@ class Player(GameObject):
 
     def collect(self, item):
         self.ammo += item.ammo
+        if item.life > 0:
+            self.lives = min(MAX_LIVES, self.lives + item.life)
 
     def update(self, obstacles, platforms):
         """Aplica gravidade e pousa no chao, em obstaculos ou em plataformas.
@@ -99,3 +101,8 @@ class Player(GameObject):
             screen.blit(image, (self.x, self.y))
         else:
             pygame.draw.rect(screen, self.color, self.get_rect(), border_radius=10)
+
+    def collect(self, item):
+        self.ammo += item.ammo
+        if item.life > 0:
+            self.lives = min(MAX_LIVES, self.lives + item.life)

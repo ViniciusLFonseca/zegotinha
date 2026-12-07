@@ -62,6 +62,7 @@ ITEM_KINDS = {
     "vaccine": {"color": (80, 230, 120), "ammo": 2},
     "syringe": {"color": (150, 200, 255), "ammo": 1},
     "drop":    {"color": (60, 140, 255), "ammo": 1},
+    "heart":   {"color": (235, 50, 80),  "life": 1},
 }
 
 # Tempo da fase em segundos. Quando acaba, a UPA aparece no fim do caminho.
