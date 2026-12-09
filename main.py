@@ -87,7 +87,20 @@ def main():
                         state = "menu"
 
             elif event.type == pygame.KEYDOWN:
-                if state == "playing":
+                # atalhos para pular direto para as fases (para testes)
+                if event.key == pygame.K_F2:
+                    level_number = 1  # Fase 2
+                    level = Level(level_number)
+                    paused = False
+                    state = "playing"
+                elif event.key == pygame.K_F3:
+                    level_number = 2  # Fase 3
+                    level = Level(level_number)
+                    paused = False
+                    state = "playing"
+                # -----------------------------------------------------------
+
+                elif state == "playing":
                     if event.key == pygame.K_ESCAPE:
                         paused = not paused
                     elif paused and event.key == pygame.K_m:
