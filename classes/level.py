@@ -14,7 +14,7 @@ from utils.collision import check_collision
 from utils.helpers import load_image, play_sound, random_choice, random_float, random_int, seed_random
 
 ITEM_CHOICES = ["vaccine", "syringe", "drop"]
-HEART_CHANCE = 0.8  # 80% de chance de um item spawnado ser coracao
+HEART_CHANCE = 0.2  # 20% de chance de um item spawnado ser coracao
 
 
 def pick_item_kind():
