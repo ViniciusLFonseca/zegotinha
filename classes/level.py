@@ -11,7 +11,7 @@ from classes.popup import Popup
 from classes.projectile import Projectile
 from classes.player import Player
 from utils.collision import check_collision
-from utils.helpers import load_image, random_choice, random_float, random_int, seed_random
+from utils.helpers import load_image, play_sound, random_choice, random_float, random_int, seed_random
 
 ITEM_CHOICES = ["vaccine", "syringe", "drop"]
 HEART_CHANCE = 0.8  # 80% de chance de um item spawnado ser coracao
@@ -68,6 +68,7 @@ class Level:
     def throw(self):
         if self.player.ammo > 0:
             self.player.ammo -= 1
+            play_sound("throw.wav")
             p = self.player
             self.projectiles.append(Projectile(p.x + p.width, p.y + p.height // 2))
 
@@ -141,6 +142,7 @@ class Level:
         bumped = player.update(self.obstacles, self.platforms)
         if bumped and bumped.hit_from_below():
             # a vacina do bloco "?" vai direto para o Ze
+            play_sound("question_block.wav")
             amount = ITEM_KINDS["vaccine"]["ammo"]
             player.ammo += amount
             self.popups.append(Popup(bumped.x + (BLOCK_SIZE - ITEM_SIZE) // 2, bumped.y - ITEM_SIZE, amount))
