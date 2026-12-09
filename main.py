@@ -87,7 +87,7 @@ def main():
                         state = "menu"
 
             elif event.type == pygame.KEYDOWN:
-                # --- ATALHOS TEMPORÁRIOS DE TESTE (REMOVER ANTES DO PR) ---
+                # atalhos para pular direto para as fases (para testes)
                 if event.key == pygame.K_F2:
                     level_number = 1  # Fase 2
                     level = Level(level_number)
