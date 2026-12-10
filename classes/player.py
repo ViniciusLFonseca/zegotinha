@@ -4,7 +4,7 @@ from constants import (FONT_STYLE, GRAVITY, GROUND_Y, INVULNERABLE_FRAMES, JUMP_
                        LABCOAT_DURATION, MAX_LIVES, PLAYER_COLOR, PLAYER_HEIGHT,
                        PLAYER_WIDTH, PLAYER_X, SCREEN_WIDTH, START_AMMO)
 from classes.game_object import GameObject
-from utils.helpers import load_image
+from utils.helpers import load_image, play_sound
 
 
 class Player(GameObject):
@@ -24,7 +24,8 @@ class Player(GameObject):
         if self.on_ground:
             self.vy = JUMP_FORCE
             self.on_ground = False
-
+            play_sound("jump.wav")
+            
     def take_hit(self):
         if self.invulnerable == 0 and self.shield_frames == 0:
             self.lives -= 1
@@ -44,6 +45,7 @@ class Player(GameObject):
         if self.shield_frames > 0:
             self.shield_frames -= 1
 
+        was_on_ground = self.on_ground
         prev_top = self.y
         prev_bottom = self.y + self.height
         self.vy += GRAVITY
@@ -74,6 +76,9 @@ class Player(GameObject):
         else:
             self.on_ground = False
 
+        if not was_on_ground and self.on_ground:
+            play_sound("landing.wav")
+
         player_rect = pygame.Rect(self.get_rect())
         for pl in platforms:
             pl_rect = pygame.Rect(pl.get_rect())
@@ -86,6 +91,7 @@ class Player(GameObject):
             ob_rect = pygame.Rect(ob.get_rect())
             if player_rect.colliderect(ob_rect) and player_rect.bottom > ob_rect.top + 8:
                 self.take_hit()
+                play_sound("batida(obst).wav")
                 obstacles.remove(ob)
 
         return bumped
