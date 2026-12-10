@@ -36,6 +36,7 @@ PLAYER_COLOR = WHITE
 MAX_LIVES = 5
 START_AMMO = 3
 INVULNERABLE_FRAMES = 90
+LABCOAT_DURATION = 5 * FPS  # frames do coletavel da invulnerabilidade do jaleco
 
 # Vacina arremessada
 PROJECTILE_WIDTH = 22
@@ -59,10 +60,10 @@ ENEMY_KINDS = {
 
 # Itens: cor e municao que dao (vida nao se recupera)
 ITEM_KINDS = {
-    "vaccine": {"color": (80, 230, 120), "ammo": 2},
+    "vaccine": {"color": (80, 230, 120),  "ammo": 2},
     "syringe": {"color": (150, 200, 255), "ammo": 1},
-    "drop":    {"color": (60, 140, 255), "ammo": 1},
-    "heart":   {"color": (235, 50, 80),  "life": 1},
+    "jaleco":  {"color": (235, 245, 255), "ammo": 0, "shield": LABCOAT_DURATION},
+    "heart":   {"color": (220, 50, 50),   "ammo": 0, "life": 1},
 }
 
 # Tempo da fase em segundos. Quando acaba, a UPA aparece no fim do caminho.

@@ -1,9 +1,10 @@
 import pygame
 
-from constants import (GRAVITY, GROUND_Y, INVULNERABLE_FRAMES, JUMP_FORCE, MAX_LIVES,
-                       PLAYER_COLOR, PLAYER_HEIGHT, PLAYER_WIDTH, PLAYER_X, START_AMMO)
+from constants import (FONT_STYLE, GRAVITY, GROUND_Y, INVULNERABLE_FRAMES, JUMP_FORCE,
+                       LABCOAT_DURATION, MAX_LIVES, PLAYER_COLOR, PLAYER_HEIGHT,
+                       PLAYER_WIDTH, PLAYER_X, SCREEN_WIDTH, START_AMMO)
 from classes.game_object import GameObject
-from utils.helpers import load_image, play_sound
+from utils.helpers import load_image
 
 
 class Player(GameObject):
@@ -16,40 +17,39 @@ class Player(GameObject):
         self.lives = MAX_LIVES
         self.ammo = START_AMMO
         self.invulnerable = 0
+        self.shield_frames = 0
         self.frames = 0
 
     def jump(self):
         if self.on_ground:
             self.vy = JUMP_FORCE
             self.on_ground = False
-            play_sound("jump.wav")
 
     def take_hit(self):
-        if self.invulnerable == 0:
+        if self.invulnerable == 0 and self.shield_frames == 0:
             self.lives -= 1
             self.invulnerable = INVULNERABLE_FRAMES
 
     def collect(self, item):
         self.ammo += item.ammo
+        if item.shield > 0:
+            self.shield_frames = item.shield
         if item.life > 0:
             self.lives = min(MAX_LIVES, self.lives + item.life)
 
     def update(self, obstacles, platforms):
-        """Aplica gravidade e pousa no chao, em obstaculos ou em plataformas.
-        Bater de lado em um obstaculo do chao tira vida e o remove.
-        Retorna a plataforma em que o Ze bateu a cabeca (ou None)."""
         self.frames += 1
         if self.invulnerable > 0:
             self.invulnerable -= 1
+        if self.shield_frames > 0:
+            self.shield_frames -= 1
 
-        was_on_ground = self.on_ground
         prev_top = self.y
         prev_bottom = self.y + self.height
         self.vy += GRAVITY
         self.y += self.vy
         bottom = self.y + self.height
 
-        # cabecada por baixo de um bloco
         bumped = None
         if self.vy < 0:
             for pl in platforms:
@@ -74,9 +74,6 @@ class Player(GameObject):
         else:
             self.on_ground = False
 
-        if not was_on_ground and self.on_ground:
-            play_sound("landing.wav")
-
         player_rect = pygame.Rect(self.get_rect())
         for pl in platforms:
             pl_rect = pygame.Rect(pl.get_rect())
@@ -89,13 +86,11 @@ class Player(GameObject):
             ob_rect = pygame.Rect(ob.get_rect())
             if player_rect.colliderect(ob_rect) and player_rect.bottom > ob_rect.top + 8:
                 self.take_hit()
-                play_sound("batida(obst).wav")
                 obstacles.remove(ob)
 
         return bumped
 
     def draw(self, screen):
-        # pisca enquanto esta invulneravel
         if self.invulnerable > 0 and (self.invulnerable // 5) % 2 == 0:
             return
         if not self.on_ground:
@@ -108,7 +103,23 @@ class Player(GameObject):
         else:
             pygame.draw.rect(screen, self.color, self.get_rect(), border_radius=10)
 
-    def collect(self, item):
-        self.ammo += item.ammo
-        if item.life > 0:
-            self.lives = min(MAX_LIVES, self.lives + item.life)
+        # Escudo visual + aviso com timer regressivo de 5.0s na tela
+        if self.shield_frames > 0:
+            pygame.draw.rect(screen, (120, 210, 255), self.get_rect(), 3, border_radius=10)
+
+            seconds_left = self.shield_frames / 60
+            font = pygame.font.SysFont(FONT_STYLE, 20, bold=True)
+            label = font.render(f"JALECO IMUNE: {seconds_left:.1f}s", True, (255, 255, 255))
+
+            box_w = label.get_width() + 24
+            box_h = 38
+            box_x = SCREEN_WIDTH // 2 - box_w // 2
+            box_y = 58
+
+            pygame.draw.rect(screen, (25, 95, 180), (box_x, box_y, box_w, box_h), border_radius=8)
+            pygame.draw.rect(screen, (150, 225, 255), (box_x, box_y, box_w, box_h), 2, border_radius=8)
+            screen.blit(label, (box_x + 12, box_y + 5))
+
+            ratio = self.shield_frames / LABCOAT_DURATION
+            bar_w = int((box_w - 16) * ratio)
+            pygame.draw.rect(screen, (120, 230, 255), (box_x + 8, box_y + box_h - 7, bar_w, 4), border_radius=2)

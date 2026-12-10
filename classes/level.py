@@ -12,14 +12,19 @@ from classes.projectile import Projectile
 from classes.player import Player
 from utils.collision import check_collision
 from utils.helpers import load_image, play_sound, random_choice, random_float, random_int, seed_random
+from constants import LABCOAT_DURATION
 
-ITEM_CHOICES = ["vaccine", "syringe", "drop"]
-HEART_CHANCE = 0.2  # 20% de chance de um item spawnado ser coracao
+HEART_CHANCE = 0.03   # 3% de chance de sair coracao
+JALECO_CHANCE = 0.05  # 5% de chance de sair jaleco
+ITEM_CHOICES = ["vaccine", "vaccine", "syringe"]  # O restante: 61% vacina, 31% seringa
 
 
 def pick_item_kind():
-    if random_float() < HEART_CHANCE:
+    roll = random_float()
+    if roll < HEART_CHANCE:
         return "heart"
+    if roll < HEART_CHANCE + JALECO_CHANCE:
+        return "jaleco"
     return random_choice(ITEM_CHOICES)
 
 
