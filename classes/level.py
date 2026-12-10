@@ -13,6 +13,7 @@ from classes.player import Player
 from utils.collision import check_collision
 from utils.helpers import load_image, play_sound, random_choice, random_float, random_int, seed_random
 from constants import LABCOAT_DURATION
+from zegotinha.classes import player
 
 HEART_CHANCE = 0.03   # 3% de chance de sair coracao
 JALECO_CHANCE = 0.05  # 5% de chance de sair jaleco
@@ -187,6 +188,16 @@ class Level:
 
         for item in self.items[:]:
             if check_collision(player, item):
+                sounds = {
+                    "heart": "heart_collect.wav",
+                    "jaleco": "labcoat_collect.wav",
+                    "vaccine": "vaccines_collect.wav",
+                    "syringe": "vaccines_collect.wav",
+                }
+                sound_name = sounds.get(item.kind)
+                if sound_name:
+                    play_sound(sound_name)
+
                 player.collect(item)
                 self.items.remove(item)
 
