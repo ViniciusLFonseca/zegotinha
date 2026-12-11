@@ -35,6 +35,134 @@ Grupo:
 
 **Controles:** `ESPAÇO` pula, `X` joga vacina. Na tela inicial, digite seu nome e clique em **JOGAR**.
 
+
+## Como rodar o jogo
+
+Primeiro, instale as dependências do projeto:
+
+```bash
+pip install -r requirements.txt
+```
+
+Depois, execute o arquivo principal:
+
+```bash
+python main.py
+```
+
+## Arquitetura do projeto
+
+O jogo é organizado em camadas, cada uma com sua devida função:
+
+- **`main.py`**: ponto de entrada. Contém o loop principal e uma máquina de
+  estados (`menu`, `level_intro`, `playing`, `level_won`, `game_over`,
+  `finished`) que decide o que é atualizado e desenhado a cada frame.
+- **`constants.py`**: configurações do jogo (tela, física, jogador, vírus,
+  itens, fases e textos de introdução). Para mudar balanceamento ou
+  conteúdo, só este arquivo precisa ser editado.
+- **`classes/`**: os objetos e telas do jogo, cada uma em seu arquivo.
+  - `GameObject` é a classe base (posição, tamanho, retângulo de colisão);
+    `Player`, `Item` e os inimigos herdam dela.
+  - `Level` é o núcleo do jogo: gera obstáculos, vírus e itens,
+    atualiza o cenário e controla vitória e derrota.
+  - `Menu`, `LevelIntro` e `Victory` são telas com a mesma interface:
+    `handle_event(event)` e `draw(screen)`.
+  - `Hud` desenha vidas, munição e tempo; `Text` desenha textos.
+- **`utils/`**: funções de apoio sem estado do jogo, como carregar imagens,
+  tocar sons e músicas, carregar quadros de vídeo e gravar o ranking.
+- **`assets/`**: imagens, sons, músicas e vídeos.
+
+### Fluxo do jogo
+
+Menu → introdução da fase → fase → tela de vitória → próxima fase
+(ou fim do jogo e ranking). Se o jogador perde, aparece o Game Over e ele
+volta ao menu.
+
+### Decisões de projeto
+
+- **Dados separados da lógica**: fases, inimigos e itens são descritos em
+  dicionários no `constants.py`, e as classes apenas leem esses dados.
+- **Telas com interface comum**: novas telas seguem o padrão
+  `handle_event` / `draw`, o que as torna fáceis de adicionar ao `main.py`.
+- **Imagens são opcionais**: quando um arquivo de imagem não existe, o jogo
+  desenha uma forma colorida no lugar, o que evita falha ao rodar o jogo caso a imagem não seja localizada.
+
+
+## Tecnologias utilizadas
+
+### Linguagem e biblioteca principal
+
+| Tecnologia | Versão | Uso no projeto | Justificativa |
+|---|---|---|---|
+| Python | 3.13 | Linguagem de todo o jogo | Utilizada durante toda a disciplina e proposta para o desenvolvimento do projeto. |
+| pygame-ce | 2.5.8 | Janela, loop do jogo, eventos, desenho, imagens, sons e música | Biblioteca indicada para o desenvolvimento do projeto, por ser consolidada para jogos 2D. |
+
+### Biblioteca padrão do Python
+
+| Módulo | Uso | Justificativa |
+|---|---|---|
+| `os` | Verificar se arquivos existem | Evita que o jogo quebre quando falta uma imagem. |
+| `math` | Cálculos de animação e tempo | Simplifica a realização de operações matemáticas. |
+
+### Ferramentas de desenvolvimento
+
+| Ferramenta | Uso | Justificativa |
+|---|---|---|
+| Visual Studio Code | Editor e terminal integrado | Gratuito, com extensão Python, depurador e controle de versão integrados. |
+| Git e GitHub | Versionamento, branches e Pull Requests | Permite que várias pessoas trabalhem em paralelo, com revisão antes de juntar o código na `main`. |
+
+### Recursos do jogo (assets)
+
+| Recurso | Formato | Justificativa |
+|---|---|---|
+| Imagens | PNG | Suporta transparência, necessária para sprites sobre o cenário. |
+| Sons e músicas | OGG | Formato compacto e bem suportado pelo pygame. |
+| Animações de vitória | Sequência de imagens em `assets/videos/` | Evita depender de bibliotecas de vídeo; o jogo apenas troca os quadros no tempo. |
+
+
+## Divisão do Trabalho
+
+### Código
+| Integrante | Responsabilidades |
+|---|---|
+| **Lívia Clarissa** (`lcga`) | Desenvolvimento da estrutura do código<br>Desenvolvimento do projeto piloto<br>Desenvolvimento do coletável (vacina)<br>Gerenciamento do código |
+| **Carlos Henrique** (`chsc`) | Correção de bugs físicos<br>Adição do pause<br>Desenvolvimento dos coletáveis (coração e jaleco) |
+| **Júlia Xavier** (`jsx`) | Desenvolvimento das páginas entre os níveis |
+| **L. Matheus Carmo** (`lmc8`) | Implementação de atalhos  |
+| **Vinicius Fonseca** (`vlfs2`) | Implementação dos sons no código |
+
+### Design
+| Integrante | Responsabilidades |
+|---|---|
+| **Júlia Xavier** (`jsx`) | Design do player, dos inimigos e dos itens |
+| **L. Matheus Carmo** (`lmc8`) | Design do background e dos itens que envolvem o cenário |
+
+### Áudio
+| Integrante | Responsabilidades |
+|---|---|
+| **Vinicius Fonseca** (`vlfs2`) | Pesquisa dos sons<br>Organização dos sons<br>Implementação dos sons no código |
+
+### Gestão e Documentação
+| Integrante | Responsabilidades |
+|---|---|
+| **L. Matheus Carmo** (`lmc8`) | Criação do canal de comunicação principal (WhatsApp)<br>Gerenciamento do projeto<br>Organização dos slides |
+| **Júlia Xavier** (`jsx`) | Criação do canal de comunicação secundário (Discord)<br>Organização da página do Trello do projeto em geral<br>Organização do README<br>Organização do relatório |
+| **Carlos Henrique** (`chsc`) | Organização da página do Trello para tarefas específicas |
+
+
+## Conceitos Apresentados Durante a Disciplina e Utilizados no Projeto
+
+| Conceito | Exemplo (arquivo) | Justificativa |
+|---|---|---|
+| **Variáveis** | `total_score = 0`, `state = "menu"` e `level_number = 0` (`main.py`); `SCREEN_WIDTH = 960` (`constants.py`) | Guardam o estado atual do jogo (pontuação, tela ativa e fase) e as configurações fixas, que ficam todas em um só lugar para facilitar mudanças. |
+| **Condicionais** | `if state == "menu": ... elif state == "playing": ...` (`main.py`); `if self.name.strip():` (`menu.py`) | Decidem o que o jogo faz a cada momento: qual tela atualizar e desenhar, e se o jogador pode começar. |
+| **Loopings** | `while running:` e `for event in pygame.event.get():` (`main.py`); `for enemy in self.enemies[:]:` (`level.py`) | O loop principal mantém o jogo rodando a 60 quadros por segundo e lê os eventos; os `for` percorrem inimigos, itens e obstáculos para atualizá-los e checar colisões. |
+| **Listas** | `VICTORY_VIDEOS = ["danca1", "danca2", "danca3"]` e `LEVELS = [...]` (`constants.py`); `self.enemies = []` (`level.py`) | Guardam grupos de elementos que mudam durante o jogo (inimigos, itens, projéteis) e sequências de dados, como as fases e os vídeos de vitória. |
+| **Tuplas** | `WHITE = (255, 255, 255)` e `"gap": (220, 420)` (`constants.py`); `(1, pygame.Rect(...), SILVER)` (`menu.py`) | Representam valores que não mudam. |
+| **Dicionários** | `ENEMY_KINDS`, `ITEM_KINDS` e `LEVELS` (`constants.py`); `entry["name"]` (`menu.py`) | Associam um nome aos seus dados (por exemplo, o vírus "zika" com cor, tamanho e vida). Assim, criar um novo vírus ou item é só adicionar uma entrada, sem mexer na lógica. |
+| **Funções** | `main()` e `draw_message(screen, title, lines)` (`main.py`); `pick_item_kind()` (`level.py`) | Dividem o código em partes com uma única tarefa, são reaproveitáveis e mais fáceis de testar, como sortear o tipo de item ou desenhar a mensagem de Game Over. |
+
+
 ### Arquivos do jogo
 
 ```txt
@@ -65,12 +193,6 @@ main.py                   ponto de entrada e telas do jogo
 ```
 
 ---
-
-## Sobre a estrutura (template base)
-
-Este repositório apresenta uma estrutura simples e organizada para projetos de jogos desenvolvidos em Python.
-
-A organização separa os arquivos do projeto por responsabilidade, facilitando a leitura, manutenção e evolução do código. A estrutura também ajuda a evitar que todo o jogo fique concentrado em um único arquivo.
 
 ## Estrutura do Projeto
 
@@ -107,6 +229,7 @@ python-game-template/
 ├── .gitignore
 └── README.md
 ```
+
 
 ## Explicação da Estrutura
 
@@ -339,202 +462,3 @@ Arquivos como `__pycache__`, `.venv` e `.env` geralmente não devem ser versiona
 
 ---
 
-## Como Executar o Projeto
-
-Primeiro, instale as dependências do projeto:
-
-```bash
-pip install -r requirements.txt
-```
-
-Depois, execute o arquivo principal:
-
-```bash
-python main.py
-```
-
-Caso o projeto use uma biblioteca específica, como `pygame`, verifique se ela está listada no arquivo `requirements.txt`.
-
----
-
-## Padrão de Nomes
-
-Evite misturar padrões de nomeações. Defina um e o siga durante o desenvolvimento do projeto.
-
-Essa prática evita problemas com importações e caminhos de arquivos.
-
----
-
-## Sugestão de Organização dos Arquivos
-
-### Para personagens
-
-Arquivos relacionados a personagens devem ficar em `classes/`.
-
-Exemplo:
-
-```txt
-classes/player.py
-classes/enemy.py
-```
-
-### Para imagens
-
-Arquivos de imagem devem ficar em `assets/images/`.
-
-Exemplo:
-
-```txt
-assets/images/player.png
-assets/images/background.png
-```
-
-### Para efeitos sonoros
-
-Arquivos de som devem ficar em `assets/sounds/`.
-
-Exemplo:
-
-```txt
-assets/sounds/jump.wav
-assets/sounds/collision.wav
-```
-
-### Para músicas
-
-Arquivos de música devem ficar em `assets/music/`.
-
-Exemplo:
-
-```txt
-assets/music/theme.mp3
-assets/music/menu_music.mp3
-```
-
-### Para funções auxiliares
-
-Funções reutilizáveis devem ficar em `utils/`.
-
-Exemplo:
-
-```txt
-utils/helpers.py
-utils/collision.py
-```
-
-### Para valores fixos
-
-Valores que não mudam durante a execução do jogo devem ficar em `constants.py`.
-Isso facilita caso precise modificar esses valores.
-
-Exemplo:
-
-```python
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
-FPS = 60
-```
-
----
-
-## Boas Práticas
-
-* Mantenha o `main.py` como ponto de entrada do projeto.
-* Evite colocar toda a lógica do jogo dentro do `main.py`.
-* Separe imagens, sons e músicas dentro da pasta `assets`.
-* Use a pasta `classes` para organizar os principais objetos do jogo.
-* Use a pasta `utils` para funções auxiliares.
-* Use o arquivo `constants.py` para valores fixos.
-* Use nomes claros e padronizados.
-* Evite arquivos com espaços, acentos ou nomes muito genéricos.
-* Atualize o `README.md` sempre que a estrutura do projeto mudar.
-
----
-
-## Exemplo de `constants.py`
-
-```python
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
-FPS = 60
-
-WINDOW_TITLE = "My Game"
-
-IMAGES_PATH = "assets/images"
-SOUNDS_PATH = "assets/sounds"
-MUSIC_PATH = "assets/music"
-
-PLAYER_SPEED = 5
-ENEMY_SPEED = 3
-```
-
----
-
-## Exemplo de `main.py`
-
-```python
-from constants import WINDOW_TITLE
-
-
-def main():
-    print(f"{WINDOW_TITLE} started!")
-
-
-if __name__ == "__main__":
-    main()
-```
-
----
-
-## Exemplo de Classe
-
-Arquivo: `classes/player.py`
-
-```python
-class Player:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-    def move(self, dx, dy):
-        self.x += dx
-        self.y += dy
-```
-
----
-
-## Exemplo de Função Auxiliar
-
-Arquivo: `utils/helpers.py`
-
-```python
-def clamp(value, minimum, maximum):
-    if value < minimum:
-        return minimum
-
-    if value > maximum:
-        return maximum
-
-    return value
-```
-
-A função acima limita um valor dentro de um intervalo mínimo e máximo.
-
----
-
-## Objetivo da Estrutura
-
-A estrutura do projeto foi definida para manter o código organizado e facilitar sua manutenção.
-
-Separar arquivos por responsabilidade ajuda a:
-
-* localizar partes do projeto com mais facilidade;
-* reduzir repetição de código;
-* evitar arquivos muito grandes;
-* facilitar alterações futuras;
-* melhorar a leitura do projeto;
-* deixar o código mais próximo de projetos reais.
-
-Mesmo em jogos simples, manter uma boa organização desde o início torna o desenvolvimento mais claro e evita confusão conforme o projeto cresce.
-
-OBS.: Esse arquivo contém apenas sugestões. Você pode e deve modificar conforme as necessidades do seu projeto. Se trata apenas de uma base para vocês entenderem como funciona a estruturação.
