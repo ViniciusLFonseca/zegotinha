@@ -8,7 +8,7 @@ from classes.menu import Menu
 from classes.text import Text
 from classes.victory import Victory
 from utils.ranking import save_score
-from utils.helpers import play_music, stop_music
+from utils.helpers import play_music, stop_music, play_sound
 
 
 MUSIC_BY_LEVEL = [
@@ -16,6 +16,8 @@ MUSIC_BY_LEVEL = [
     "fase2_musica.ogg",
     "fase3_musica.mp3",
 ]
+
+MENU_MUSIC = "menu.mp3"
 
 
 def draw_message(screen, title, lines):
@@ -52,7 +54,7 @@ def main():
 
     running = True
     paused = False
-    current_music_level = None
+    current_music_track = None
 
     while running:
         clock.tick(FPS)
@@ -127,21 +129,31 @@ def main():
                     level = Level(0)
                     state = "menu"
 
-        if state == "playing":
-            if current_music_level != level_number:
-                if current_music_level is not None:
+        if state == "menu":
+            if current_music_track != "menu":
+                if current_music_track is not None:
+                    stop_music()
+                play_music(MENU_MUSIC, loops=-1, volume=0.5)
+                current_music_track = "menu"
+
+        elif state == "playing":
+            track = f"level-{level_number}"
+            if current_music_track != track:
+                if current_music_track is not None:
                     stop_music()
                 play_music(MUSIC_BY_LEVEL[level_number], loops=-1, volume=0.5)
-                current_music_level = level_number
+                current_music_track = track
+
         elif state not in ("level_won", "finished"):
-            if current_music_level is not None:
+            if current_music_track is not None:
                 stop_music()
-                current_music_level = None
+                current_music_track = None
 
         if state == "playing" and not paused:
             level.update()
             if level.lost:
                 state = "game_over"
+                play_sound("game_over.mp3")
                 ranking_position = save_score(player_name, total_score)
             elif level.won:
                 last_delivered = level.vaccines
