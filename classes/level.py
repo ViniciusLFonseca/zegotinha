@@ -15,9 +15,11 @@ from utils.helpers import load_image, play_sound, random_choice, random_float, r
 from constants import LABCOAT_DURATION
 from classes import player
 
-HEART_CHANCE = 0.03   # 3% de chance de sair coracao
-JALECO_CHANCE = 0.05  # 5% de chance de sair jaleco
-ITEM_CHOICES = ["vaccine", "vaccine", "syringe"]  # O restante: 61% vacina, 31% seringa
+#Achei melhor adiciona uma varivael de chance de sair cada item, assim fica mais facil de alterar no futuro
+HEART_CHANCE = 0.03    # 3% de chance de sair coracao
+JALECO_CHANCE = 0.05   # 5% de chance de sair jaleco
+VACCINE_CHANCE = 0.20  # 20% de chance de sair vacina
+SYRINGE_CHANCE = 0.72  # 72% de chance de sair seringa 
 
 
 def pick_item_kind():
@@ -26,7 +28,9 @@ def pick_item_kind():
         return "heart"
     if roll < HEART_CHANCE + JALECO_CHANCE:
         return "jaleco"
-    return random_choice(ITEM_CHOICES)
+    if roll < HEART_CHANCE + JALECO_CHANCE + VACCINE_CHANCE:
+        return "vaccine"
+    return "syringe"
 
 
 class Level:
