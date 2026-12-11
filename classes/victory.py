@@ -2,22 +2,29 @@ import pygame
 
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH, VIDEO_FPS
 from classes.text import Text
-from utils.helpers import load_video_frames, play_music, random_choice, random_float, random_int, stop_music, wave
+from utils.helpers import (load_image, load_video_frames, play_music, random_choice, random_float,
+                           random_int, stop_music)
+from utils.ui import (GOLD, WOOD_DARK, draw_green_button, draw_plate, draw_shade, draw_star,
+                      draw_title_badge, draw_wood_panel, outlined_text)
 
 CONFETTI_COLORS = [(255, 90, 90), (255, 220, 70), (90, 200, 255), (120, 230, 120), (255, 255, 255)]
-
+VIDEO_HEIGHT = 300
 
 class Victory:
-    """Tela de quando o Ze chega na UPA: passa o video do Ze dancando o funk da vacina."""
+    """Tela de quando o Ze chega na UPA: passa o video do Ze dancando o funk da vacina.
 
-    def __init__(self, title, lines, button_label, video_name):
+    stats: lista de (titulo, numero, legenda, icone). Ex: ("ENTREGOU", "12", "vacinas", "vaccine")
+    """
+
+    def __init__(self, title, subtitle, stats, button_label, video_name):
         self.title = title
-        self.lines = lines
+        self.subtitle = subtitle
+        self.stats = stats
         self.button_label = button_label
         self.frames = load_video_frames(video_name)
         self.start_time = pygame.time.get_ticks()
         self.ticks = 0
-        self.button = pygame.Rect(SCREEN_WIDTH // 2 - 230, 455, 460, 66)
+        self.button = pygame.Rect(SCREEN_WIDTH // 2 - 210, 464, 420, 60)
         self.confetti = [self.new_confetti(random_int(-SCREEN_HEIGHT, 0)) for _ in range(60)]
         play_music(f"{video_name}.ogg", loops=0, volume=0.9)
 
@@ -42,12 +49,45 @@ class Victory:
         index = min(int(elapsed * VIDEO_FPS), len(self.frames) - 1)
         return self.frames[index]
 
+    # ------------------------------------------------------------------ partes da tela
+    def draw_video(self, screen, top):
+        frame = self.current_frame()
+        if frame is None:
+            return pygame.Rect(SCREEN_WIDTH // 2 - 150, top, 300, VIDEO_HEIGHT)
+        width = frame.get_width() * VIDEO_HEIGHT // frame.get_height()
+        video = pygame.transform.smoothscale(frame, (width, VIDEO_HEIGHT))
+        rect = video.get_rect(midtop=(SCREEN_WIDTH // 2, top))
+
+        border = rect.inflate(26, 26)
+        draw_wood_panel(screen, border)
+        pygame.draw.rect(screen, WOOD_DARK, rect.inflate(6, 6))
+        screen.blit(video, rect)
+        return border
+
+    def draw_stat(self, screen, center_x, top, stat):
+        label, number, caption, icon_name = stat
+        panel = pygame.Rect(0, 0, 196, 176)
+        panel.midtop = (center_x, top)
+        draw_wood_panel(screen, panel)
+
+        draw_plate(screen, (panel.centerx, panel.top), 150, label)
+
+        icon_y = panel.top + 52
+        if icon_name == "star":
+            draw_star(screen, panel.centerx, icon_y, 20, GOLD)
+        else:
+            icon = load_image(f"item_{icon_name}.png")
+            if icon:
+                icon = pygame.transform.scale(icon, (icon.get_width() * 2, icon.get_height() * 2))
+                screen.blit(icon, icon.get_rect(center=(panel.centerx, icon_y)))
+
+        outlined_text(screen, number, panel.centerx, panel.top + 108, 46, (255, 255, 255), (20, 15, 10), 3)
+        outlined_text(screen, caption, panel.centerx, panel.top + 146, 20, (220, 255, 220), (20, 15, 10))
+
     def draw(self, screen):
         self.ticks += 1
 
-        panel = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        panel.fill((15, 100, 120, 225))
-        screen.blit(panel, (0, 0))
+        draw_shade(screen)
 
         for c in self.confetti:
             c[1] += c[2]
@@ -55,29 +95,11 @@ class Victory:
                 c[:] = self.new_confetti(-10)
             pygame.draw.rect(screen, c[3], (c[0], c[1], 6, 10))
 
-        frame = self.current_frame()
-        if frame:
-            rect = frame.get_rect(midtop=(SCREEN_WIDTH // 2, 62))
-            pygame.draw.rect(screen, (255, 255, 255), rect.inflate(10, 10), border_radius=8)
-            screen.blit(frame, rect)
-            text_left = rect.left // 2
-            text_right = (rect.right + SCREEN_WIDTH) // 2
-        else:
-            text_left, text_right = 200, SCREEN_WIDTH - 200
+        ribbon_bottom = draw_title_badge(screen, self.title, self.subtitle, self.ticks)
+        video_box = self.draw_video(screen, ribbon_bottom + 26)
 
-        Text(SCREEN_WIDTH // 2, 32, size=40, bold=True).display(screen, self.title, center=True, shadow=True)
-        for i, line in enumerate(self.lines):
-            side_x = text_left if i % 2 == 0 else text_right
-            Text(side_x, 230 + (i // 2) * 40, size=24, bold=True, color=(255, 240, 160)).display(
-                screen, line, center=True, shadow=True)
+        sides = [video_box.left // 2, (video_box.right + SCREEN_WIDTH) // 2]
+        for stat, center_x in zip(self.stats, sides):
+            self.draw_stat(screen, center_x, 200, stat)
 
-        hover = self.button.collidepoint(pygame.mouse.get_pos())
-        pulse = int(abs(wave(self.ticks, 60)) * 30)
-        body = (90, 215, 100) if hover else (60 + pulse, 190, 80)
-        pygame.draw.rect(screen, (25, 90, 40), self.button.move(0, 6), border_radius=16)
-        pygame.draw.rect(screen, body, self.button, border_radius=16)
-        pygame.draw.rect(screen, (255, 255, 255), self.button, 3, border_radius=16)
-        Text(self.button.centerx, self.button.centery - 8, size=28, bold=True).display(
-            screen, self.button_label, center=True, shadow=True)
-        Text(self.button.centerx, self.button.centery + 19, size=15).display(
-            screen, "(aperte ENTER)", center=True)
+        draw_green_button(screen, self.button, self.button_label, self.ticks)

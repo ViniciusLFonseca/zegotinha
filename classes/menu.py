@@ -1,4 +1,3 @@
-import os
 import pygame
 
 from constants import (
@@ -27,8 +26,10 @@ def _load_any_image(candidates):
         if img is not None:
             return img
     for path in candidates:
-        if os.path.isfile(path):
+        try:
             return pygame.image.load(path).convert_alpha()
+        except (FileNotFoundError, pygame.error):
+            pass
     return None
 
 
@@ -72,11 +73,14 @@ class Menu:
         self.button = self._rect_from_norm(0.218, 0.706, 0.209, 0.112)
 
         # Centros dos degraus do podio (2°, 1°, 3°) abaixo do emblema/trofeu
+        # Centro da frente de cada degrau (2°, 1°, 3°), medido na arte: o texto fica dentro do bloco
         self.podium_slots = {
-            1: (0.620, 0.702),  # 2° lugar (prata)
-            0: (0.743, 0.702),  # 1° lugar (ouro)
-            2: (0.873, 0.702),  # 3° lugar (bronze)
+            1: (0.625, 0.694),  # 2° lugar (prata)
+            0: (0.749, 0.694),  # 1° lugar (ouro), abaixo do trofeu
+            2: (0.874, 0.694),  # 3° lugar (bronze)
         }
+        # Largura util da frente de cada degrau (o bloco tem ~117px em 960)
+        self.podium_text_width = 0.100
         self.podium_center_x = 0.735
         self.extra_ranking_start_y = 0.805
 
@@ -322,34 +326,32 @@ class Menu:
             )
 
     def draw_podium(self, screen):
-        name_size = max(15, int(SCREEN_HEIGHT * 0.026))
-        score_size = max(14, int(SCREEN_HEIGHT * 0.023))
-        line_gap = max(17, int(SCREEN_HEIGHT * 0.028))
+        name_size = max(14, int(SCREEN_HEIGHT * 0.028))
+        score_size = max(12, int(SCREEN_HEIGHT * 0.024))
+        line_gap = max(14, int(SCREEN_HEIGHT * 0.028))
+        max_w = int(SCREEN_WIDTH * self.podium_text_width)
 
         for rank_idx, (nx, ny) in self.podium_slots.items():
             if rank_idx < len(self.ranking):
                 entry = self.ranking[rank_idx]
                 px, py = self._pos_from_norm(nx, ny)
-                self._draw_outlined_text(
-                    screen,
-                    entry["name"],
-                    px,
-                    py,
-                    size=name_size,
-                    color=WHITE,
-                    outline_px=2,
-                    center=True,
-                )
-                self._draw_outlined_text(
-                    screen,
-                    f"{entry['score']} vacinas",
-                    px,
-                    py + line_gap,
-                    size=score_size,
-                    color=(220, 255, 220),
-                    outline_px=2,
-                    center=True,
-                )
+                lines = [
+                    (entry["name"], name_size, WHITE),
+                    (f"{entry['vaccines']} vacinas", score_size, (220, 255, 220)),
+                    (f"e {entry['antibiotics']} antibióticos", score_size, (190, 240, 255)),
+                ]
+                for i, (text, size, color) in enumerate(lines):
+                    # diminui a letra ate caber na frente do degrau (com o contorno)
+                    self._draw_outlined_text(
+                        screen,
+                        text,
+                        px,
+                        py + i * line_gap,
+                        size=self._fit_text_size(text, size, max_w - 4),
+                        color=color,
+                        outline_px=1 if i else 2,
+                        center=True,
+                    )
 
         extra_x, start_y = self._pos_from_norm(self.podium_center_x, self.extra_ranking_start_y)
         extra_size = max(15, int(SCREEN_HEIGHT * 0.025))
@@ -359,7 +361,7 @@ class Menu:
                 entry = self.ranking[i]
                 self._draw_outlined_text(
                     screen,
-                    f"{i + 1}º  {entry['name']}  -  {entry['score']} vacinas",
+                    f"{i + 1}º  {entry['name']}  -  {entry['vaccines']} vacinas e {entry['antibiotics']} antibióticos",
                     extra_x,
                     start_y + (i - 3) * row_gap,
                     size=extra_size,

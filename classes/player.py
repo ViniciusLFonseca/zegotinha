@@ -16,6 +16,9 @@ class Player(GameObject):
         self.on_ground = True
         self.lives = MAX_LIVES
         self.ammo = START_AMMO
+        # contagem do que o Ze pegou na fase (vai para a tela de vitoria e para o podio)
+        self.antibiotics = 0  # frasco verde (item "vaccine") e bloco "?"
+        self.vaccines = 0     # seringa (item "syringe")
         self.invulnerable = 0
         self.shield_frames = 0
         self.frames = 0
@@ -33,6 +36,10 @@ class Player(GameObject):
 
     def collect(self, item):
         self.ammo += item.ammo
+        if item.kind == "vaccine":
+            self.antibiotics += 1
+        elif item.kind == "syringe":
+            self.vaccines += 1
         if item.shield > 0:
             self.shield_frames = item.shield
         if item.life > 0:

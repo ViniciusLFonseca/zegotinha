@@ -23,7 +23,7 @@ class Hud:
 
         self.text.y = 10
         self.text.x = 18
-        self.text.display(screen, f"LIFE: {player.lives}", shadow=True)
+        self.text.display(screen, f"VIDA: {player.lives}", shadow=True)
         full, empty = load_image("heart_full.png"), load_image("heart_empty.png")
         for i in range(MAX_LIVES):
             if full and empty:
@@ -33,11 +33,11 @@ class Hud:
                 pygame.draw.circle(screen, color, (140 + i * 28, 26), 10)
 
         self.text.x = 330
-        self.text.display(screen, f"VACCINES: {player.ammo}", shadow=True)
+        self.text.display(screen, f"VACINAS: {player.ammo}", shadow=True)
         icon = load_image("item_syringe.png")
         if icon:
             for i in range(min(player.ammo, 6)):
                 screen.blit(icon, (530 + i * 22, 12))
 
         self.text.x = SCREEN_WIDTH - 160
-        self.text.display(screen, f"TIME: {max(0, int(time_left))}", shadow=True)
+        self.text.display(screen, f"TEMPO: {max(0, int(time_left))}", shadow=True)

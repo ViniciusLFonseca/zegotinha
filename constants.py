@@ -65,6 +65,9 @@ ENEMY_KINDS = {
     "aedes":  {"color": (90, 60, 40),   "size": 36, "hp": 1, "extra_speed": 1, "flying": True},
 }
 
+# Nome de cada virus na tela de apresentacao da fase
+ENEMY_NAMES = {"corona": "Coronavírus", "zika": "Zika", "aedes": "Aedes aegypti"}
+
 # Itens: cor e municao que dao (vida nao se recupera)
 ITEM_KINDS = {
     "vaccine": {"color": (80, 230, 120),  "ammo": 2},
@@ -79,7 +82,7 @@ LEVEL_TIME = 65
 # A fase vai acelerando: no fim do tempo a velocidade e SPEED_GAIN vezes a inicial
 SPEED_GAIN = 1.5
 
-# Pagina de introducao dos niveis (informacoes)
+# Pagina de introducao dos niveis (informacoes). "enemies" sao os virus mostrados nas placas.
 LEVEL_INTROS = [
     {
         "title": "Fase 1: Coronavírus",
@@ -90,6 +93,7 @@ LEVEL_INTROS = [
             "X: Arremessa vacina",
         ],
         "image": "assets/images/enemy_corona.png",
+        "enemies": ["corona"],
     },
     {
         "title": "Fase 2: Zika e Coronavírus",
@@ -100,6 +104,7 @@ LEVEL_INTROS = [
             "X: Arremessa vacina",
         ],
         "image": "assets/images/enemy_zika.png",
+        "enemies": ["corona", "zika"],
     },
     {
         "title": "Fase 3: Dengue, Zika e Coronavírus",
@@ -109,6 +114,7 @@ LEVEL_INTROS = [
             "X: Arremessa vacina",
         ],
         "image": "assets/images/enemy_aedes.png",
+        "enemies": ["aedes", "zika", "corona"],
     },
 ]
 
@@ -126,6 +132,7 @@ LEVELS = [
 
 # Ranking (podio): arquivo onde os recordes ficam salvos
 RANKING_FILE = "ranking.txt"
+RANKING_KEEP = 3      # so o podio (1o, 2o e 3o) fica salvo
 RANKING_SHOW = 5      # quantos aparecem na tela inicial
 NAME_MAX_LENGTH = 12
 

@@ -66,11 +66,6 @@ class Level:
     def lost(self):
         return self.player.lives <= 0
 
-    @property
-    def vaccines(self):
-        """Vacinas que o Ze esta levando. Ao chegar na UPA, elas viram pontos."""
-        return self.player.ammo
-
     # ---- entrada ----
     def jump(self):
         self.player.jump()
@@ -151,10 +146,11 @@ class Level:
         player = self.player
         bumped = player.update(self.obstacles, self.platforms)
         if bumped and bumped.hit_from_below():
-            # a vacina do bloco "?" vai direto para o Ze
+            # o antibiotico do bloco "?" vai direto para o Ze
             play_sound("question_block.wav")
             amount = ITEM_KINDS["vaccine"]["ammo"]
             player.ammo += amount
+            player.antibiotics += 1
             self.popups.append(Popup(bumped.x + (BLOCK_SIZE - ITEM_SIZE) // 2, bumped.y - ITEM_SIZE, amount))
 
         for popup in self.popups[:]:
