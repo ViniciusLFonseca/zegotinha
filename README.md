@@ -30,9 +30,9 @@ Grupo:
 
 ## Descrição
 
-    Consiste em um jogo de plataforma (runner) feito em Python com `pygame-ce`. Dividido em 3 níveis, nos quais o usuário tem como missão fazer o Zé Gotinha chegar com vida até a UPA e coletar o máximo de vacinas possível.
+    Consiste em um jogo de plataforma (runner) feito em Python com `pygame-ce`. Dividido em 3 níveis, nos quais o usuário tem como missão fazer o Zé Gotinha chegar com vida até a UPA e coletar o máximo de vacinas e antibióticos possível.
 
-    Em cada nível o Zé gotinha possuí 5 vidas que são subtraídas à medida que o player colida com um bloco do cenário ou seja atingido por um vírus. Logo para chegar à UPA e passar de nível é necessário pular dos blocos que aparecem no meio do caminho, pular em cima das fileiras de blocos enquanto os vírus passam por baixo, coletar as vacinas que aparecem no caminho e jogar as vacinas para matar os vírus.
+    Em cada nível o Zé gotinha possuí 5 vidas que são subtraídas à medida que o player colida com um bloco do cenário ou seja atingido por um vírus. Logo para chegar à UPA e passar de nível é necessário pular dos blocos que aparecem no meio do caminho, pular em cima das fileiras de blocos enquanto os vírus passam por baixo, coletar as vacinas (seringas) e os antibióticos (frascos verdes, que também saem dos blocos "?") que aparecem no caminho e jogar as vacinas para matar os vírus.
 
     No primeiro nível apenas o Coronavírus aparece como enemy, para matá-lo é necessário lançar uma vacina.
 
@@ -40,7 +40,7 @@ Grupo:
 
     No terceiro nível aparece o Coronavírus, o Zika Vírus  e o Mosquito da dengue, para matá-lo é necessário lançar uma vacina.
 
-    Independente do nível, caso as vidas do Zé gotinha sejam zeradas, o jogo volta para o nível 1. E, no final, é estabelecido um Ranking para mostrar quais usuários coletaram mais vacinas.
+    Independente do nível, caso as vidas do Zé gotinha sejam zeradas, o jogo volta para o nível 1. E, no final, o pódio mostra os 3 jogadores que coletaram mais vacinas (no empate, quem tem mais antibióticos), com quantas vacinas e antibióticos cada um pegou.
 
 **Controles:** `ESPAÇO` pula, `X` joga vacina. Na tela inicial, digite seu nome e clique em **JOGAR**.
 
@@ -85,10 +85,12 @@ O jogo é organizado em camadas, cada uma com sua devida função:
   - `Level` é o núcleo do jogo: gera obstáculos, vírus e itens,
     atualiza o cenário e controla vitória e derrota.
   - `Menu`, `LevelIntro` e `Victory` são telas com a mesma interface:
-    `handle_event(event)` e `draw(screen)`.
+    `handle_event(event)` e `draw(screen)`. `LevelIntro` e `Victory` usam
+    o mesmo visual da tela inicial, desenhado em `utils/ui.py`.
   - `Hud` desenha vidas, munição e tempo; `Text` desenha textos.
 - **`utils/`**: funções de apoio sem estado do jogo, como carregar imagens,
-  tocar sons e músicas, carregar quadros de vídeo e gravar o ranking.
+  tocar sons e músicas, carregar quadros de vídeo, gravar o ranking e
+  desenhar os elementos visuais das telas.
 - **`assets/`**: imagens, sons, músicas e vídeos.
 
 ### Estrutura do Projeto
@@ -125,7 +127,8 @@ zegotinha/
 ├── utils/
 │   ├── collision.py            # detecção de colisões
 │   ├── helpers.py              # funções auxiliares
-│   └── ranking.py              # ranking de pontuações
+│   ├── ranking.py              # pódio (3 primeiros) salvo em ranking.txt
+│   └── ui.py                   # visual comum das telas (emblema, madeira, botões)
 ├── constants.py                # constantes e configurações do jogo
 ├── main.py                     # arquivo principal (inicia o jogo)
 ├── requirements.txt            # dependências (pygame-ce)
@@ -136,7 +139,7 @@ zegotinha/
 ### Fluxo do jogo
 
 Menu → introdução da fase → fase → tela de vitória → próxima fase
-(ou fim do jogo e ranking). Se o jogador perde, aparece o Game Over e ele
+(ou fim do jogo e ranking). Se o jogador perde, aparece a tela de Fim de Jogo e ele
 volta ao menu.
 
 ### Decisões de projeto
@@ -215,13 +218,13 @@ volta ao menu.
 
 | Conceito | Exemplo (arquivo) | Justificativa |
 |---|---|---|
-| **Variáveis** | `total_score = 0`, `state = "menu"` e `level_number = 0` (`main.py`); `SCREEN_WIDTH = 960` (`constants.py`) | Guardam o estado atual do jogo (pontuação, tela ativa e fase) e as configurações fixas, que ficam todas em um só lugar para facilitar mudanças. |
+| **Variáveis** | `total_vaccines = 0`, `state = "menu"` e `level_number = 0` (`main.py`); `SCREEN_WIDTH = 960` (`constants.py`) | Guardam o estado atual do jogo (pontuação, tela ativa e fase) e as configurações fixas, que ficam todas em um só lugar para facilitar mudanças. |
 | **Condicionais** | `if state == "menu": ... elif state == "playing": ...` (`main.py`); `if self.name.strip():` (`menu.py`) | Decidem o que o jogo faz a cada momento: qual tela atualizar e desenhar, e se o jogador pode começar. |
 | **Loopings** | `while running:` e `for event in pygame.event.get():` (`main.py`); `for enemy in self.enemies[:]:` (`level.py`) | O loop principal mantém o jogo rodando a 60 quadros por segundo e lê os eventos; os `for` percorrem inimigos, itens e obstáculos para atualizá-los e checar colisões. |
 | **Listas** | `VICTORY_VIDEOS = ["danca1", "danca2", "danca3"]` e `LEVELS = [...]` (`constants.py`); `self.enemies = []` (`level.py`) | Guardam grupos de elementos que mudam durante o jogo (inimigos, itens, projéteis) e sequências de dados, como as fases e os vídeos de vitória. |
-| **Tuplas** | `WHITE = (255, 255, 255)` e `"gap": (220, 420)` (`constants.py`); `(1, pygame.Rect(...), SILVER)` (`menu.py`) | Representam valores que não mudam. |
+| **Tuplas** | `WHITE = (255, 255, 255)` e `"gap": (220, 420)` (`constants.py`); `1: (0.625, 0.694)` (posição do 2º lugar, `menu.py`) | Representam valores que não mudam. |
 | **Dicionários** | `ENEMY_KINDS`, `ITEM_KINDS` e `LEVELS` (`constants.py`); `entry["name"]` (`menu.py`) | Associam um nome aos seus dados (por exemplo, o vírus "zika" com cor, tamanho e vida). Assim, criar um novo vírus ou item é só adicionar uma entrada, sem mexer na lógica. |
-| **Funções** | `main()` e `draw_message(screen, title, lines)` (`main.py`); `pick_item_kind()` (`level.py`) | Dividem o código em partes com uma única tarefa, são reaproveitáveis e mais fáceis de testar, como sortear o tipo de item ou desenhar a mensagem de Game Over. |
+| **Funções** | `main()` e `draw_message(screen, title, lines)` (`main.py`); `pick_item_kind()` (`level.py`) | Dividem o código em partes com uma única tarefa, são reaproveitáveis e mais fáceis de testar, como sortear o tipo de item ou desenhar a mensagem de Fim de Jogo. |
 
 
 ## 5. Desafios, Erros e Lições Aprendidas
