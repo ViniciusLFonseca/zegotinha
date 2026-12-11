@@ -119,6 +119,50 @@ volta ao menu.
 | Sons e músicas | WAV, OGG e MP3 | Efeitos sonoros e músicas do menu, das fases e das telas de vitória. |
 | Animações de vitória | Sequência de imagens em `assets/videos/` | Evita depender de bibliotecas de vídeo; o jogo apenas troca os quadros no tempo. |
 
+
+## Divisão do Trabalho
+
+### Código
+| Integrante | Responsabilidades |
+|---|---|
+| **Lívia Clarissa** (`lcga`) | Desenvolvimento da estrutura do código<br>Desenvolvimento do projeto piloto<br>Desenvolvimento do coletável (vacina)<br>Gerenciamento do código |
+| **Carlos Henrique** (`chsc`) | Correção de bugs físicos<br>Adição do pause<br>Desenvolvimento dos coletáveis (coração e jaleco) |
+| **Júlia Xavier** (`jsx`) | Desenvolvimento das páginas entre os níveis |
+| **L. Matheus Carmo** (`lmc8`) | Implementação de atalhos  |
+| **Vinicius Fonseca** (`vlfs2`) | Implementação dos sons no código |
+
+### Design
+| Integrante | Responsabilidades |
+|---|---|
+| **Júlia Xavier** (`jsx`) | Design do player, dos inimigos e dos itens |
+| **L. Matheus Carmo** (`lmc8`) | Design do background e dos itens que envolvem o cenário |
+
+### Áudio
+| Integrante | Responsabilidades |
+|---|---|
+| **Vinicius Fonseca** (`vlfs2`) | Pesquisa dos sons<br>Organização dos sons<br>Implementação dos sons no código |
+
+### Gestão e Documentação
+| Integrante | Responsabilidades |
+|---|---|
+| **L. Matheus Carmo** (`lmc8`) | Criação do canal de comunicação principal (WhatsApp)<br>Gerenciamento do projeto<br>Organização dos slides |
+| **Júlia Xavier** (`jsx`) | Criação do canal de comunicação secundário (Discord)<br>Organização da página do Trello do projeto em geral<br>Organização do README<br>Organização do relatório |
+| **Carlos Henrique** (`chsc`) | Organização da página do Trello para tarefas específicas |
+
+
+## Conceitos Apresentados Durante a Disciplina e Utilizados no Projeto
+
+| Conceito | Exemplo (arquivo) | Justificativa |
+|---|---|---|
+| **Variáveis** | `total_score = 0`, `state = "menu"` e `level_number = 0` (`main.py`); `SCREEN_WIDTH = 960` (`constants.py`) | Guardam o estado atual do jogo (pontuação, tela ativa e fase) e as configurações fixas, que ficam todas em um só lugar para facilitar mudanças. |
+| **Condicionais** | `if state == "menu": ... elif state == "playing": ...` (`main.py`); `if self.name.strip():` (`menu.py`) | Decidem o que o jogo faz a cada momento: qual tela atualizar e desenhar, e se o jogador pode começar. |
+| **Loopings** | `while running:` e `for event in pygame.event.get():` (`main.py`); `for enemy in self.enemies[:]:` (`level.py`) | O loop principal mantém o jogo rodando a 60 quadros por segundo e lê os eventos; os `for` percorrem inimigos, itens e obstáculos para atualizá-los e checar colisões. |
+| **Listas** | `VICTORY_VIDEOS = ["danca1", "danca2", "danca3"]` e `LEVELS = [...]` (`constants.py`); `self.enemies = []` (`level.py`) | Guardam grupos de elementos que mudam durante o jogo (inimigos, itens, projéteis) e sequências de dados, como as fases e os vídeos de vitória. |
+| **Tuplas** | `WHITE = (255, 255, 255)` e `"gap": (220, 420)` (`constants.py`); `(1, pygame.Rect(...), SILVER)` (`menu.py`) | Representam valores que não mudam. |
+| **Dicionários** | `ENEMY_KINDS`, `ITEM_KINDS` e `LEVELS` (`constants.py`); `entry["name"]` (`menu.py`) | Associam um nome aos seus dados (por exemplo, o vírus "zika" com cor, tamanho e vida). Assim, criar um novo vírus ou item é só adicionar uma entrada, sem mexer na lógica. |
+| **Funções** | `main()` e `draw_message(screen, title, lines)` (`main.py`); `pick_item_kind()` (`level.py`) | Dividem o código em partes com uma única tarefa, são reaproveitáveis e mais fáceis de testar, como sortear o tipo de item ou desenhar a mensagem de Game Over. |
+
+
 ### Arquivos do jogo
 
 ```txt
