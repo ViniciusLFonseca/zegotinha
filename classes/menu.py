@@ -71,11 +71,11 @@ class Menu:
         self.input_box = self._rect_from_norm(0.242, 0.625, 0.176, 0.050)
         self.button = self._rect_from_norm(0.218, 0.706, 0.209, 0.112)
 
-        # Centros dos degraus do podio (2o, 1o, 3o) abaixo do emblema/trofeu
+        # Centros dos degraus do podio (2°, 1°, 3°) abaixo do emblema/trofeu
         self.podium_slots = {
-            1: (0.620, 0.702),  # 2o lugar (prata)
-            0: (0.743, 0.702),  # 1o lugar (ouro)
-            2: (0.873, 0.702),  # 3o lugar (bronze)
+            1: (0.620, 0.702),  # 2° lugar (prata)
+            0: (0.743, 0.702),  # 1° lugar (ouro)
+            2: (0.873, 0.702),  # 3° lugar (bronze)
         }
         self.podium_center_x = 0.735
         self.extra_ranking_start_y = 0.805
@@ -146,6 +146,22 @@ class Menu:
         screen.blit(surf, (offset, 0))
         screen.blit(surf, (offset + SCREEN_WIDTH, 0))
 
+    def _draw_static_moon(self, screen):
+        if self._cached_sky is None:
+            return
+
+        # Zona aproximada da lua crescente no canto superior esquerdo (960x540)
+        moon_rect = pygame.Rect(
+            int(SCREEN_WIDTH * 0.15),
+            int(SCREEN_HEIGHT * 0.08),
+            int(SCREEN_WIDTH * 0.10),
+            int(SCREEN_HEIGHT * 0.18),
+        ).clip(self._cached_sky.get_rect())
+
+        if moon_rect.width > 0 and moon_rect.height > 0:
+            moon_patch = self._cached_sky.subsurface(moon_rect).copy()
+            screen.blit(moon_patch, moon_rect.topleft)
+
     def _draw_night_background(self, screen):
         self._refresh_scaled_cache()
 
@@ -156,6 +172,7 @@ class Menu:
         if self._cached_sky is not None:
             self.sky_scroll = (self.sky_scroll + self.sky_speed) % SCREEN_WIDTH
             self._draw_horizontal_loop(screen, self._cached_sky, self.sky_scroll)
+            self._draw_static_moon(screen)
         else:
             screen.fill((10, 14, 28))
 
@@ -217,7 +234,7 @@ class Menu:
         if self.warning > 0:
             self.warning -= 1
 
-        # 1. Céu noturno + camada near noturna rodando em loop suave
+        # 1. Céu noturno + camada near noturna rodando em loop suave (com lua fixa)
         self._draw_night_background(screen)
 
         # 2. Camada estática / adesivo nítido por cima do cenário em movimento
