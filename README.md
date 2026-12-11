@@ -116,7 +116,7 @@ volta ao menu.
 | Recurso | Formato | Justificativa |
 |---|---|---|
 | Imagens | PNG | Suporta transparência, necessária para sprites sobre o cenário. |
-| Sons e músicas | OGG | Formato compacto e bem suportado pelo pygame. |
+| Sons e músicas | WAV, OGG e MP3 | Efeitos sonoros e músicas do menu, das fases e das telas de vitória. |
 | Animações de vitória | Sequência de imagens em `assets/videos/` | Evita depender de bibliotecas de vídeo; o jogo apenas troca os quadros no tempo. |
 
 ### Arquivos do jogo
@@ -124,8 +124,8 @@ volta ao menu.
 ```txt
 assets/images/            sprites (Zé, vírus, itens, blocos, UPA, bandeira, chão, corações)
 assets/images/backgrounds/  camadas dos cenários (entardecer, dia, noite)
-assets/sounds/            "Cadê o Zé Gotinha?" (toca na tela inicial)
-assets/music/             áudio dos vídeos de vitória (funk Vacina Butantan)
+assets/sounds/            efeitos sonoros (WAV/MP3) e voz do menu (OGG)
+assets/music/             músicas do menu, das fases e das telas de vitória (WAV/OGG/MP3)
 assets/videos/            quadros dos vídeos do Zé dançando (um por fase)
 classes/player.py         Zé Gotinha (pulo, gravidade, plataformas)
 classes/enemy.py          vírus (corona, zika, aedes)

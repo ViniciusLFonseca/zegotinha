@@ -184,6 +184,7 @@ class Level:
                 self.enemies.remove(enemy)
             elif check_collision(player, enemy):
                 player.take_hit()
+                play_sound("enemy_hit.wav")
                 self.enemies.remove(enemy)
 
         for item in self.items[:]:
