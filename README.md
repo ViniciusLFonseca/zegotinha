@@ -9,7 +9,7 @@ Grupo:
     Vinicius Luiz da Fonseca Santos <vlfs2>
 
 
-- Contextualização
+## Contextualização
 
     O movimento antivacina esteve na lista das dez ameaças globais à saúde, publicada pela Organização Mundial da Saúde (OMS) em 2019. Sendo assim uma ameaça social presente nos dias atuais, visto o crescimento de casos de doenças que antes estavam sob o controle global e, com isso, estão voltando a representar uma ameaça.
 
@@ -19,7 +19,7 @@ Grupo:
 
     Nesse cenário, o jogo “Zé Gotinha - A Caminho da UPA” surge como uma forma lúdica de aproximar o usuário da temática da vacinação. 
 
-- Descrição
+## Descrição
 
     Consiste em um jogo de plataforma (runner) feito em Python com `pygame-ce`. Dividido em 3 níveis, nos quais o usuário tem como missão fazer o Zé Gotinha chegar com vida até a UPA e coletar o máximo de vacinas possível.
 
@@ -50,7 +50,7 @@ Depois, execute o arquivo principal:
 python main.py
 ```
 
-## Arquitetura do projeto
+## 1. Arquitetura do projeto
 
 O jogo é organizado em camadas, cada uma com sua devida função:
 
@@ -88,7 +88,7 @@ volta ao menu.
   desenha uma forma colorida no lugar, o que evita falha ao rodar o jogo caso a imagem não seja localizada.
 
 
-## Tecnologias utilizadas
+## 2. Tecnologias utilizadas
 
 ### Linguagem e biblioteca principal
 
@@ -120,7 +120,7 @@ volta ao menu.
 | Animações de vitória | Sequência de imagens em `assets/videos/` | Evita depender de bibliotecas de vídeo; o jogo apenas troca os quadros no tempo. |
 
 
-## Divisão do Trabalho
+## 3. Divisão do Trabalho
 
 ### Código
 | Integrante | Responsabilidades |
@@ -150,7 +150,7 @@ volta ao menu.
 | **Carlos Henrique** (`chsc`) | Organização da página do Trello para tarefas específicas |
 
 
-## Conceitos Apresentados Durante a Disciplina e Utilizados no Projeto
+## 4. Conceitos Apresentados Durante a Disciplina e Utilizados no Projeto
 
 | Conceito | Exemplo (arquivo) | Justificativa |
 |---|---|---|
@@ -161,6 +161,26 @@ volta ao menu.
 | **Tuplas** | `WHITE = (255, 255, 255)` e `"gap": (220, 420)` (`constants.py`); `(1, pygame.Rect(...), SILVER)` (`menu.py`) | Representam valores que não mudam. |
 | **Dicionários** | `ENEMY_KINDS`, `ITEM_KINDS` e `LEVELS` (`constants.py`); `entry["name"]` (`menu.py`) | Associam um nome aos seus dados (por exemplo, o vírus "zika" com cor, tamanho e vida). Assim, criar um novo vírus ou item é só adicionar uma entrada, sem mexer na lógica. |
 | **Funções** | `main()` e `draw_message(screen, title, lines)` (`main.py`); `pick_item_kind()` (`level.py`) | Dividem o código em partes com uma única tarefa, são reaproveitáveis e mais fáceis de testar, como sortear o tipo de item ou desenhar a mensagem de Game Over. |
+
+
+## 5. Desafios, Erros e Lições Aprendidas
+
+### Qual foi o maior erro cometido durante o projeto? Como vocês lidaram com ele?
+
+O maior erro foi avançar rapidamente com o projeto e demorar para definir de fato os três coletáveis distintos. Por muito tempo tivemos apenas um coletável, que se apresentava de formas diferentes, mas realizava a mesma função. Só depois tivemos a ideia de atribuir funções diferentes a mais dois coletáveis, cumprindo assim o requisito de três coletáveis com funções distintas.
+
+### Qual foi o maior desafio enfrentado durante o projeto? Como vocês lidaram com ele?
+
+O maior desafio foram os conflitos ao realizar o merge de algumas Pull Requests, ou seja, conflitos ao integrar modificações no código-fonte. Isso atrasou a implementação de algumas funcionalidades. Sempre que acontecia, buscávamos identificar a causa do conflito e resolvê-lo para dar andamento às demandas do projeto.
+
+### Quais as lições aprendidas durante o projeto?
+
+| Habilidade Técnica | Habilidade Social |
+|---|---|
+| Git e GitHub em um projeto em equipe | Colaboração |
+| Biblioteca pygame-ce | Comunicação |
+| Gerenciamento de projeto pelo Trello | Resolução de problemas |
+| Uso de Python em um projeto mais robusto | Adaptabilidade |
 
 
 ### Arquivos do jogo
@@ -229,236 +249,4 @@ python-game-template/
 ├── .gitignore
 └── README.md
 ```
-
-
-## Explicação da Estrutura
-
-### `assets/`
-
-A pasta `assets` guarda todos os arquivos externos usados no jogo, como imagens, efeitos sonoros e músicas.
-
-Separar esses arquivos do código deixa o projeto mais limpo e facilita alterações futuras. Por exemplo, é possível trocar uma imagem ou música sem precisar modificar a lógica principal do jogo.
-
-A pasta pode ser dividida em três partes principais:
-
-#### `assets/images/`
-
-Guarda as imagens usadas no jogo.
-
-Exemplos:
-
-```txt
-player.png
-enemy.png
-background.png
-button_start.png
-```
-
-Essa pasta pode conter imagens de personagens, inimigos, cenários, botões, telas de menu, itens e obstáculos.
-
-#### `assets/sounds/`
-
-Guarda efeitos sonoros curtos.
-
-Exemplos:
-
-```txt
-jump.wav
-collision.wav
-game_over.wav
-collect_item.wav
-```
-
-Essa pasta pode conter sons de pulo, colisão, dano, vitória, derrota ou coleta de itens.
-
-#### `assets/music/`
-
-Guarda músicas de fundo.
-
-Exemplos:
-
-```txt
-theme.mp3
-menu_music.mp3
-level_music.mp3
-```
-
-Essa pasta pode conter músicas para o menu, fases, tela final ou momentos específicos do jogo.
-
----
-
-### `classes/`
-
-A pasta `classes` guarda os arquivos que representam os principais objetos do jogo.
-
-Cada arquivo deve conter uma classe relacionada ao seu nome. Isso ajuda a separar responsabilidades e evita que diferentes partes do jogo fiquem misturadas no mesmo lugar.
-
-Exemplos:
-
-```txt
-player.py
-enemy.py
-coin.py
-text.py
-game_object.py
-```
-
-Possíveis classes do jogo:
-
-* jogador;
-* inimigo;
-* personagem;
-* item;
-* obstáculo;
-* projétil;
-* objeto genérico do jogo.
-
-Exemplo de classe:
-
-```python
-class Player:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-    def move(self):
-        pass
-```
-
-A classe `Player`, por exemplo, pode concentrar informações e comportamentos relacionados ao jogador, como posição, velocidade, vida, movimentação e desenho na tela.
-
----
-
-### `utils/`
-
-A pasta `utils` guarda funções auxiliares do projeto.
-
-Essas funções não pertencem diretamente a uma classe principal, mas ajudam em tarefas usadas em diferentes partes do jogo.
-
-Exemplos:
-
-```txt
-helpers.py
-collision.py
-```
-
-Possíveis usos da pasta `utils`:
-
-* verificar colisões;
-* carregar imagens;
-* carregar sons;
-* centralizar textos na tela;
-* formatar pontuação;
-* calcular distância entre objetos;
-* reutilizar funções comuns.
-
-Exemplo:
-
-```python
-def check_collision(object_a, object_b):
-    return object_a.rect.colliderect(object_b.rect)
-```
-
-Separar funções auxiliares evita repetição de código e deixa os arquivos principais mais simples.
-
----
-
-### `constants.py`
-
-O arquivo `constants.py` guarda valores fixos usados em diferentes partes do projeto.
-
-Exemplos:
-
-```python
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
-FPS = 60
-
-WINDOW_TITLE = "My Game"
-
-IMAGES_PATH = "assets/images"
-SOUNDS_PATH = "assets/sounds"
-MUSIC_PATH = "assets/music"
-```
-
-Esse arquivo evita que números, textos e caminhos fiquem espalhados pelo código.
-
-Por exemplo, em vez de repetir `800`, `600` ou `"assets/images"` em vários arquivos, esses valores ficam centralizados em um único lugar.
-
-Isso facilita alterações futuras. Caso o tamanho da tela precise mudar, basta alterar em `constants.py`.
-
----
-
-### `main.py`
-
-O arquivo `main.py` é o ponto de entrada do projeto.
-
-É por ele que o jogo começa a ser executado.
-
-Normalmente, esse arquivo contém:
-
-* inicialização do jogo;
-* criação da janela;
-* configuração inicial;
-* loop principal;
-* leitura de eventos;
-* atualização dos objetos;
-* desenho dos elementos na tela;
-* encerramento do jogo.
-
-Exemplo simples:
-
-```python
-def main():
-    print("Game started!")
-
-
-if __name__ == "__main__":
-    main()
-```
-
-O `main.py` deve organizar o funcionamento geral do jogo, mas não deve concentrar toda a lógica do projeto.
-
-Quando o código cresce, classes, funções auxiliares e constantes devem ser separadas em seus respectivos arquivos.
-
----
-
-### `requirements.txt`
-
-O arquivo `requirements.txt` lista as bibliotecas necessárias para executar o projeto.
-
-Exemplo:
-
-```txt
-pygame
-```
-
-Para instalar as dependências, use:
-
-```bash
-pip install -r requirements.txt
-```
-
-Esse arquivo facilita a configuração do projeto em outro computador, pois todas as bibliotecas necessárias ficam registradas em um único lugar.
-
----
-
-### `.gitignore`
-
-O arquivo `.gitignore` informa ao Git quais arquivos e pastas não devem ser enviados para o repositório.
-
-Exemplo:
-
-```txt
-__pycache__/
-*.pyc
-.venv/
-.env
-```
-
-Isso evita enviar arquivos automáticos do Python, ambientes virtuais e configurações locais.
-
-Arquivos como `__pycache__`, `.venv` e `.env` geralmente não devem ser versionados.
-
----
 
