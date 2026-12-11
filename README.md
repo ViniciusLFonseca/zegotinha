@@ -1,5 +1,15 @@
 # Zé Gotinha - A Caminho da UPA
 
+<p align="center">
+  <img src="assets/images/menu.png" alt="Zé Gotinha - A Caminho da UPA" width="700">
+</p>
+
+<h1 align="center">Zé Gotinha - A Caminho da UPA</h1>
+
+<p align="center">
+  Jogo de plataforma 2D feito em Python com pygame-ce.
+</p>
+
 Grupo:
 
     Carlos Henrique da Silva Cunha <chsc>
@@ -34,6 +44,16 @@ Grupo:
     Independente do nível, caso as vidas do Zé gotinha sejam zeradas, o jogo volta para o nível 1. E, no final, é estabelecido um Ranking para mostrar quais usuários coletaram mais vacinas.
 
 **Controles:** `ESPAÇO` pula, `X` joga vacina. Na tela inicial, digite seu nome e clique em **JOGAR**.
+
+## Galeria
+
+| Menu | Fase 1 |
+|:---:|:---:|
+| ![Menu inicial](assets/images/menu.png) | ![Fase 1: Dia](assets/images/fase_01.png) |
+
+| Fase 2 | Fase 3 |
+|:---:|:---:|
+| ![Fase 2: Entardecer](assets/images/fase_02.png) | ![Fase 3: Noite](assets/images/fase_03.png) |
 
 
 ## Como rodar o jogo
