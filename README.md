@@ -1,4 +1,3 @@
-# Zé Gotinha - A Caminho da UPA
 
 <p align="center">
   <img src="assets/images/menu.png" alt="Zé Gotinha - A Caminho da UPA" width="700">
