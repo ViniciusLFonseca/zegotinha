@@ -17,8 +17,8 @@ MUSIC_BY_LEVEL = [
     "fase3_musica.mp3",
 ]
 
-
 MENU_MUSIC = "menu.mp3"
+
 
 def draw_message(screen, title, lines):
     overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
@@ -129,29 +129,27 @@ def main():
                     level = Level(0)
                     state = "menu"
 
-
         if state == "menu":
             if current_music_track != "menu":
+                if current_music_track is not None:
+                    stop_music()
                 play_music(MENU_MUSIC, loops=-1, volume=0.5)
                 current_music_track = "menu"
 
         elif state == "playing":
             track = f"level-{level_number}"
             if current_music_track != track:
+                if current_music_track is not None:
+                    stop_music()
                 play_music(MUSIC_BY_LEVEL[level_number], loops=-1, volume=0.5)
                 current_music_track = track
 
         elif state not in ("level_won", "finished"):
             if current_music_track is not None:
                 stop_music()
-            current_music_track = None
+                current_music_track = None
 
-        if state == "menu":
-            level.draw_background(screen)
-            menu.draw(screen)
-        if state == "menu":
-            level.distance += 1.5  # cenario andando devagar atras do menu
-        elif state == "playing" and not paused:
+        if state == "playing" and not paused:
             level.update()
             if level.lost:
                 state = "game_over"
@@ -174,7 +172,6 @@ def main():
                         f"{last_delivered} vacinas", f"{total_score} vacinas"], "IR PARA A PRÓXIMA FASE", video)
 
         if state == "menu":
-            level.draw_background(screen)
             menu.draw(screen)
         elif state == "intro":
             intro.draw(screen)

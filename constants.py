@@ -124,3 +124,11 @@ NAME_MAX_LENGTH = 12
 
 FONT_STYLE = "Arial"
 FONT_SIZE = 22
+
+# Caixa de informacoes dos controles no menu inicial (coordenadas normalizadas 0.0 - 1.0)
+CONTROLS_BOX_X = 0.118
+CONTROLS_BOX_Y = 0.875
+CONTROLS_BOX_W = 0.420
+CONTROLS_BOX_H = 0.095
+CONTROLS_TITLE_SIZE = 13
+CONTROLS_TIP_SIZE = 12
