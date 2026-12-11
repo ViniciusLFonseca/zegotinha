@@ -13,7 +13,7 @@ from classes.player import Player
 from utils.collision import check_collision
 from utils.helpers import load_image, play_sound, random_choice, random_float, random_int, seed_random
 from constants import LABCOAT_DURATION
-from zegotinha.classes import player
+from classes import player
 
 HEART_CHANCE = 0.03   # 3% de chance de sair coracao
 JALECO_CHANCE = 0.05  # 5% de chance de sair jaleco
