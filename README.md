@@ -72,6 +72,48 @@ O jogo é organizado em camadas, cada uma com sua devida função:
   tocar sons e músicas, carregar quadros de vídeo e gravar o ranking.
 - **`assets/`**: imagens, sons, músicas e vídeos.
 
+### Estrutura do Projeto
+
+```
+zegotinha/
+├── assets/
+│   ├── images/
+│   │   ├── backgrounds/        # fundos das fases (dia, entardecer e noite)
+│   │   ├── referencias/        # imagens de referência do visual do jogo
+│   │   └── ...                 # sprites: jogador, inimigos, itens, blocos, HUD
+│   ├── music/                  # músicas do menu, das fases e das danças
+│   ├── sounds/                 # efeitos sonoros (pulo, coleta, dano, game over)
+│   └── videos/
+│       ├── danca1/             # sequência de quadros (.jpg) da animação 1
+│       ├── danca2/             # sequência de quadros (.jpg) da animação 2
+│       └── danca3/             # sequência de quadros (.jpg) da animação 3
+├── classes/
+│   ├── coin.py                 # coletáveis
+│   ├── enemy.py                # inimigos
+│   ├── game_object.py          # classe base dos objetos do jogo
+│   ├── goal.py                 # objetivo/bandeira de fim de fase
+│   ├── hud.py                  # interface (vidas, pontuação)
+│   ├── level.py                # lógica das fases
+│   ├── levelintro.py           # telas exibidas antes dos níveis
+│   ├── menu.py                 # menu principal
+│   ├── obstacle.py             # obstáculos
+│   ├── platform.py             # plataformas
+│   ├── player.py               # jogador (Zé Gotinha)
+│   ├── popup.py                # janelas e avisos
+│   ├── projectile.py           # projéteis
+│   ├── text.py                 # renderização de textos
+│   └── victory.py              # tela de vitória
+├── utils/
+│   ├── collision.py            # detecção de colisões
+│   ├── helpers.py              # funções auxiliares
+│   └── ranking.py              # ranking de pontuações
+├── constants.py                # constantes e configurações do jogo
+├── main.py                     # arquivo principal (inicia o jogo)
+├── requirements.txt            # dependências (pygame-ce)
+├── .gitignore
+└── README.md
+```
+
 ### Fluxo do jogo
 
 Menu → introdução da fase → fase → tela de vitória → próxima fase
@@ -181,72 +223,4 @@ O maior desafio foram os conflitos ao realizar o merge de algumas Pull Requests,
 | Biblioteca pygame-ce | Comunicação |
 | Gerenciamento de projeto pelo Trello | Resolução de problemas |
 | Uso de Python em um projeto mais robusto | Adaptabilidade |
-
-
-### Arquivos do jogo
-
-```txt
-assets/images/            sprites (Zé, vírus, itens, blocos, UPA, bandeira, chão, corações)
-assets/images/backgrounds/  camadas dos cenários (entardecer, dia, noite)
-assets/sounds/            efeitos sonoros (WAV/MP3) e voz do menu (OGG)
-assets/music/             músicas do menu, das fases e das telas de vitória (WAV/OGG/MP3)
-assets/videos/            quadros dos vídeos do Zé dançando (um por fase)
-classes/player.py         Zé Gotinha (pulo, gravidade, plataformas)
-classes/enemy.py          vírus (corona, zika, aedes)
-classes/coin.py           itens coletáveis (vacina, seringa, gotinha)
-classes/platform.py       blocos suspensos e bloco "?"
-classes/obstacle.py       blocos no chão
-classes/projectile.py     vacina arremessada
-classes/goal.py           UPA 24h (fim da fase)
-classes/levelintro.py     Páginas introdutórias de cada fase
-classes/level.py          monta a fase, tempo e velocidade
-classes/hud.py            barra de vida, vacinas e tempo
-classes/menu.py           tela inicial: nome, botão JOGAR e pódio
-classes/victory.py        tela de vitória: vídeo do Zé dançando + botão próxima fase
-classes/popup.py          vacina que sobe do bloco "?"
-classes/text.py           textos na tela
-utils/ranking.py          salva e lê os recordes (ranking.json)
-utils/collision.py        colisão
-utils/helpers.py          carregar imagens, clamp
-constants.py              valores do jogo (tempo da fase, velocidades, fases...)
-main.py                   ponto de entrada e telas do jogo
-```
-
----
-
-## Estrutura do Projeto
-
-```txt
-python-game-template/
-│
-├── assets/
-│   ├── images/
-│   │   ├── player.png
-│   │   ├── enemy.png
-│   │   └── background.png
-│   │
-│   ├── sounds/
-│   │   ├── jump.wav
-│   │   └── collision.wav
-│   │
-│   └── music/
-│       └── theme.mp3
-│
-├── classes/
-│   ├── player.py
-│   ├── coin.py
-│   ├── text.py
-│   ├── enemy.py
-│   └── game_object.py
-│
-├── utils/
-│   ├── helpers.py
-│   └── collision.py
-│
-├── constants.py
-├── main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
 
