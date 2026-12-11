@@ -118,9 +118,7 @@ def main():
                     level = Level(0)
                     state = "menu"
 
-        if state == "menu":
-            level.distance += 1.5  # cenario andando devagar atras do menu
-        elif state == "playing" and not paused:
+        if state == "playing" and not paused:
             level.update()
             if level.lost:
                 state = "game_over"
@@ -142,7 +140,6 @@ def main():
                         f"{last_delivered} vacinas", f"{total_score} vacinas"], "IR PARA A PRÓXIMA FASE", video)
 
         if state == "menu":
-            level.draw_background(screen)
             menu.draw(screen)
         elif state == "intro":
             intro.draw(screen)
