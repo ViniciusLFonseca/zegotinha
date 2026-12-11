@@ -61,7 +61,7 @@ def _load_sticker_overlay():
 
 
 class Menu:
-    """Tela inicial com fundo noturno em loop suave, adesivo nítido e UI calibrada."""
+    """Tela inicial com céu noturno estático, camada near em loop, adesivo nítido e UI calibrada."""
 
     def __init__(self, name=""):
         self.name = name
@@ -80,12 +80,10 @@ class Menu:
         self.podium_center_x = 0.735
         self.extra_ranking_start_y = 0.805
 
-        # Velocidades suaves do loop noturno (Fase 3)
+        # Velocidade suave do loop da camada near (Fase 3)
         phase3 = LEVELS[2] if len(LEVELS) >= 3 else {"speed": 7}
         base_speed = phase3.get("speed", 7)
-        self.sky_speed = base_speed * 0.08
         self.near_speed = base_speed * 0.22
-        self.sky_scroll = 0.0
         self.near_scroll = 0.0
 
         self.warning = 0
@@ -146,22 +144,6 @@ class Menu:
         screen.blit(surf, (offset, 0))
         screen.blit(surf, (offset + SCREEN_WIDTH, 0))
 
-    def _draw_static_moon(self, screen):
-        if self._cached_sky is None:
-            return
-
-        # Zona aproximada da lua crescente no canto superior esquerdo (960x540)
-        moon_rect = pygame.Rect(
-            int(SCREEN_WIDTH * 0.15),
-            int(SCREEN_HEIGHT * 0.08),
-            int(SCREEN_WIDTH * 0.10),
-            int(SCREEN_HEIGHT * 0.18),
-        ).clip(self._cached_sky.get_rect())
-
-        if moon_rect.width > 0 and moon_rect.height > 0:
-            moon_patch = self._cached_sky.subsurface(moon_rect).copy()
-            screen.blit(moon_patch, moon_rect.topleft)
-
     def _draw_night_background(self, screen):
         self._refresh_scaled_cache()
 
@@ -169,13 +151,13 @@ class Menu:
             screen.fill((10, 14, 28))
             return
 
+        # 1. Céu noturno (com a lua) estático no fundo
         if self._cached_sky is not None:
-            self.sky_scroll = (self.sky_scroll + self.sky_speed) % SCREEN_WIDTH
-            self._draw_horizontal_loop(screen, self._cached_sky, self.sky_scroll)
-            self._draw_static_moon(screen)
+            screen.blit(self._cached_sky, (0, 0))
         else:
             screen.fill((10, 14, 28))
 
+        # 2. Apenas a camada near em loop horizontal
         if self._cached_near is not None:
             self.near_scroll = (self.near_scroll + self.near_speed) % SCREEN_WIDTH
             self._draw_horizontal_loop(screen, self._cached_near, self.near_scroll)
@@ -234,10 +216,10 @@ class Menu:
         if self.warning > 0:
             self.warning -= 1
 
-        # 1. Céu noturno + camada near noturna rodando em loop suave (com lua fixa)
+        # 1. Céu noturno estático + camada near noturna em loop suave
         self._draw_night_background(screen)
 
-        # 2. Camada estática / adesivo nítido por cima do cenário em movimento
+        # 2. Camada estática / adesivo nítido por cima do cenário
         self._draw_sticker_layer(screen)
 
         # 3. Elementos interativos e textos
