@@ -1,6 +1,16 @@
 import pygame
 
-from constants import FPS, LEVELS, LEVEL_INTROS, SCREEN_HEIGHT, SCREEN_WIDTH, VICTORY_VIDEOS, WINDOW_TITLE
+from constants import (
+    FPS,
+    LEVELS,
+    LEVEL_INTROS,
+    MENU_MUSIC,
+    MUSIC_BY_LEVEL,
+    SCREEN_HEIGHT,
+    SCREEN_WIDTH,
+    VICTORY_VIDEOS,
+    WINDOW_TITLE,
+)
 from classes.hud import Hud
 from classes.level import Level
 from classes.levelintro import LevelIntro
@@ -9,13 +19,6 @@ from classes.text import Text
 from classes.victory import Victory
 from utils.ranking import save_score
 from utils.helpers import play_music, stop_music
-
-
-MUSIC_BY_LEVEL = [
-    "fase1_musica.wav",
-    "fase2_musica.ogg",
-    "fase3_musica.mp3",
-]
 
 
 def draw_message(screen, title, lines):

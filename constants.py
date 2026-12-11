@@ -17,6 +17,13 @@ MUSIC_PATH = "assets/music"
 
 # Audio que toca sempre que a tela inicial aparece
 MENU_VOICE = "cade_ze_gotinha.ogg"
+# Musica de fundo do menu inicial e trilhas por fase
+MENU_MUSIC = "menu.mp3"
+MUSIC_BY_LEVEL = [
+    "fase1_musica.wav",
+    "fase2_musica.ogg",
+    "fase3_musica.mp3",
+]
 # Videos do Ze dancando que aparecem ao chegar na UPA (um por fase).
 # Cada um e uma pasta de imagens em assets/videos/<nome>/ + o audio assets/music/<nome>.ogg
 VIDEOS_PATH = "assets/videos"
